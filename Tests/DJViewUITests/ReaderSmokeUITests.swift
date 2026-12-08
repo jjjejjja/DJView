@@ -19,6 +19,8 @@ final class ReaderSmokeUITests: XCTestCase {
         let pageLabel = app.staticTexts["reader.pageLabel"]
         XCTAssertTrue(pageLabel.waitForExistence(timeout: 30), "Читалка не открылась")
         Thread.sleep(forTimeInterval: 4)
+        let initialLabel = pageLabel.label
+        XCTAssertFalse(initialLabel.isEmpty, "Номер страницы пуст")
         attachScreenshot(named: "10-reader-cover")
 
         XCUIDevice.shared.orientation = .landscapeLeft
@@ -26,10 +28,28 @@ final class ReaderSmokeUITests: XCTestCase {
         attachScreenshot(named: "11-reader-landscape")
 
         app.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
-        Thread.sleep(forTimeInterval: 4)
+        let pageChanged = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "label != %@", initialLabel),
+            object: pageLabel
+        )
+        XCTAssertEqual(
+            XCTWaiter().wait(for: [pageChanged], timeout: 15),
+            .completed,
+            "Тап по правому краю не перелистнул страницу"
+        )
+        Thread.sleep(forTimeInterval: 3)
         attachScreenshot(named: "12-reader-next-spread")
 
         app.coordinate(withNormalizedOffset: CGVector(dx: 0.1, dy: 0.5)).tap()
+        let pageReturned = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "label == %@", initialLabel),
+            object: pageLabel
+        )
+        XCTAssertEqual(
+            XCTWaiter().wait(for: [pageReturned], timeout: 15),
+            .completed,
+            "Тап по левому краю не вернул страницу"
+        )
         Thread.sleep(forTimeInterval: 2)
         attachScreenshot(named: "13-reader-previous-spread")
     }

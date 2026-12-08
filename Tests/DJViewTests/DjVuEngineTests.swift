@@ -31,6 +31,30 @@ final class DjVuEngineTests: XCTestCase {
         XCTAssertLessThanOrEqual(image.height, 1000)
     }
 
+    func testRendersHalfPageCrop() async throws {
+        let document = try await DjVuDocument.open(url: fixtureURL())
+
+        let left = try await document.renderRegion(
+            at: 0,
+            crop: CGRect(x: 0, y: 0, width: 0.5, height: 1),
+            maxPixelWidth: 600,
+            maxPixelHeight: 900
+        )
+        let right = try await document.renderRegion(
+            at: 0,
+            crop: CGRect(x: 0.5, y: 0, width: 0.5, height: 1),
+            maxPixelWidth: 600,
+            maxPixelHeight: 900
+        )
+        let full = try await document.renderPage(at: 0, maxPixelWidth: 600, maxPixelHeight: 900)
+
+        XCTAssertGreaterThan(left.width, 0)
+        XCTAssertGreaterThan(right.width, 0)
+        XCTAssertLessThanOrEqual(left.width, 600)
+        XCTAssertLessThanOrEqual(left.height, 900)
+        XCTAssertLessThan(left.width, full.width, "Половина страницы должна быть уже целой")
+    }
+
     func testInvalidPageThrows() async throws {
         let document = try await DjVuDocument.open(url: fixtureURL())
 
