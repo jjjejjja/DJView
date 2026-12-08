@@ -111,7 +111,7 @@ public actor DjVuDocument {
 
         let requestedWidth = Double(max(1, maxPixelWidth))
         let requestedHeight = Double(max(1, maxPixelHeight))
-        let scale = min(1.0, requestedWidth / cropWidth, requestedHeight / cropHeight)
+        let scale = min(1.0, min(requestedWidth / cropWidth, requestedHeight / cropHeight))
         guard scale > 0 else {
             throw DjVuError.engine("Некорректный масштаб рендера")
         }
