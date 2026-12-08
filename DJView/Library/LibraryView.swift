@@ -30,6 +30,7 @@ struct LibraryView: View {
                                 BookCell(book: book)
                             }
                             .buttonStyle(.plain)
+                            .accessibilityIdentifier("book.cell")
                         }
                     }
                     .padding(20)
@@ -89,6 +90,9 @@ struct LibraryView: View {
                     await importURLs([url])
                 }
             }
+            .task {
+                await seedForUITestsIfNeeded()
+            }
         }
     }
 
@@ -124,6 +128,34 @@ struct LibraryView: View {
             Task {
                 await importURLs(urls)
             }
+        }
+    }
+
+    @MainActor
+    private func seedForUITestsIfNeeded() async {
+        guard ProcessInfo.processInfo.arguments.contains("-ui-testing-seed") else { return }
+
+        do {
+            let existing = try context.fetch(FetchDescriptor<Book>())
+            guard existing.isEmpty else { return }
+
+            guard let url = Bundle.main.url(forResource: "sample", withExtension: "djvu") else {
+                return
+            }
+
+            let imported = try await Task.detached(priority: .userInitiated) {
+                try BookImporter.importBook(from: url)
+            }.value
+
+            let book = Book(
+                title: imported.title,
+                fileName: imported.fileName,
+                relativePath: imported.relativePath
+            )
+            context.insert(book)
+            try context.save()
+        } catch {
+            // Сидирование для UI-тестов не должно ронять приложение.
         }
     }
 

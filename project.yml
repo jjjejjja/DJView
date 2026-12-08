@@ -27,6 +27,8 @@ targets:
       - path: DJView
         excludes:
           - "Resources/Info.plist"
+      - path: Tests/Fixtures/sample.djvu
+        buildPhase: resources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.djview.reader
