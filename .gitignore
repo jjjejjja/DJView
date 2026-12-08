@@ -20,7 +20,9 @@ ci-shots/
 *.ipa
 
 # Local books and personal notes (copyrighted material, never commit)
-Fixtures/
+/Fixtures/
+/Tests/Fixtures/*.djvu
+!/Tests/Fixtures/sample.djvu
 
 # IDE
 .idea/

@@ -18,3 +18,11 @@ XCFramework. DjVuLibre распространяется под лицензие�
 
 На этапе M0 сторонних зависимостей, кроме системных фреймворков Apple,
 нет.
+
+## Тестовые данные
+
+`Tests/Fixtures/sample.djvu` — книга «Ine mohe ès l'horloge» (1892),
+находящаяся в общественном достоянии. Источник: Wikimedia Commons,
+<https://commons.wikimedia.org/wiki/File:Th%C3%A9ophile_Bovy_-_Ine_mohe_%C3%A8s_l%E2%80%99horloge,_1892.djvu>.
+Файл используется только в юнит-тестах и не входит в сборку приложения.
+

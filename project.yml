@@ -45,8 +45,12 @@ targets:
     platform: iOS
     sources:
       - path: Tests/DJViewTests
+      - path: Tests/Fixtures/sample.djvu
+        buildPhase: resources
     dependencies:
       - target: DJView
+      - package: DjVuKit
+        product: DjVuKit
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.djview.reader.tests

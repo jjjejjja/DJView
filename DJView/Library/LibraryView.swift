@@ -25,7 +25,7 @@ struct LibraryView: View {
                     LazyVGrid(columns: columns, spacing: 24) {
                         ForEach(books) { book in
                             NavigationLink {
-                                ReaderPlaceholderView(book: book)
+                                ReaderView(book: book)
                             } label: {
                                 BookCell(book: book)
                             }

@@ -10,6 +10,26 @@ let package = Package(
         .library(name: "DjVuKit", targets: ["DjVuKit"])
     ],
     targets: [
-        .target(name: "DjVuKit")
+        .binaryTarget(
+            name: "DjVuLibre",
+            path: "Vendor/DjVuLibre.xcframework"
+        ),
+        .target(
+            name: "CDjVuLibre",
+            dependencies: [
+                "DjVuLibre"
+            ],
+            path: "Sources/CDjVuLibre",
+            publicHeadersPath: "include",
+            linkerSettings: [
+                .linkedLibrary("c++")
+            ]
+        ),
+        .target(
+            name: "DjVuKit",
+            dependencies: [
+                "CDjVuLibre"
+            ]
+        )
     ]
 )
