@@ -18,7 +18,7 @@ permissions:
 jobs:
   build:
     name: DjVuLibre XCFramework
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 60
     steps:
       - name: Checkout
@@ -61,12 +61,12 @@ jobs:
           git init -q
           git config user.name "DJView CI"
           git config user.email "ci@djview.local"
-          git checkout -q -b ci-logs
+          git checkout -q -b engine-logs
           cp -R "$GITHUB_WORKSPACE/ci-engine-logs/." . 2>/dev/null || true
           printf 'run: %s\ncommit: %s\n' "$GITHUB_RUN_ID" "$GITHUB_SHA" > README.txt
           git add -A
           git commit -q -m "engine logs: ${GITHUB_SHA}"
-          git push -q --force "https://x-access-token:${CI_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:ci-logs
+          git push -q --force "https://x-access-token:${CI_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:engine-logs
 
       - name: Publish XCFramework to engine-build branch
         if: success()
