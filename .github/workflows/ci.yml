@@ -123,6 +123,29 @@ jobs:
             ci-shots
           retention-days: 14
 
+      - name: Publish test log on failure
+        if: failure() && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        env:
+          CI_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/logs"
+          cd "$RUNNER_TEMP/logs"
+          git init -q
+          git config user.name "DJView CI"
+          git config user.email "ci@djview.local"
+          git checkout -q -b ci-logs
+          if [ -f "$GITHUB_WORKSPACE/build/xcodebuild.log" ]; then
+            cp "$GITHUB_WORKSPACE/build/xcodebuild.log" test-xcodebuild.log
+          fi
+          if [ -f "$GITHUB_WORKSPACE/build/archive.log" ]; then
+            cp "$GITHUB_WORKSPACE/build/archive.log" archive.log
+          fi
+          printf 'run: %s\ncommit: %s\n' "$GITHUB_RUN_ID" "$GITHUB_SHA" > README.txt
+          git add -A
+          git commit -q -m "ci-logs: ${GITHUB_SHA}"
+          git push -q --force "https://x-access-token:${CI_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:ci-logs
+
   ipa:
     name: Unsigned IPA
     needs: test
@@ -176,3 +199,23 @@ jobs:
           name: archive-log
           path: build/archive.log
           retention-days: 7
+
+      - name: Publish archive log on failure
+        if: failure() && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        env:
+          CI_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/logs"
+          cd "$RUNNER_TEMP/logs"
+          git init -q
+          git config user.name "DJView CI"
+          git config user.email "ci@djview.local"
+          git checkout -q -b ci-logs
+          if [ -f "$GITHUB_WORKSPACE/build/archive.log" ]; then
+            cp "$GITHUB_WORKSPACE/build/archive.log" archive.log
+          fi
+          printf 'run: %s\ncommit: %s\n' "$GITHUB_RUN_ID" "$GITHUB_SHA" > README.txt
+          git add -A
+          git commit -q -m "ci-logs: ${GITHUB_SHA}"
+          git push -q --force "https://x-access-token:${CI_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:ci-logs
