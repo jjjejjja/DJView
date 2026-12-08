@@ -30,6 +30,10 @@ if [ ! -d "$SRC" ]; then
 fi
 
 if [ ! -x "$SRC/configure" ]; then
+  # Homebrew ставит libtoolize как glibtoolize.
+  if command -v glibtoolize >/dev/null 2>&1; then
+    export LIBTOOLIZE="$(command -v glibtoolize)"
+  fi
   ( cd "$SRC" && autoreconf -fi )
 fi
 
