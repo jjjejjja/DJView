@@ -15,11 +15,11 @@ final class LibrarySmokeUITests: XCTestCase {
         attachScreenshot(named: "01-library-portrait")
 
         XCUIDevice.shared.orientation = .landscapeLeft
-        sleep(2)
+        Thread.sleep(forTimeInterval: 2.0)
         attachScreenshot(named: "02-library-landscape")
 
         XCUIDevice.shared.orientation = .portrait
-        sleep(1)
+        Thread.sleep(forTimeInterval: 1.0)
         attachScreenshot(named: "03-library-portrait-again")
     }
 

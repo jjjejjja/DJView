@@ -1,0 +1,91 @@
+name: Engine
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Версия DjVuLibre"
+        required: false
+        default: "3.5.27.1"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: DjVuLibre XCFramework
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install autotools
+        run: brew install autoconf automake libtool
+
+      - name: Build XCFramework
+        env:
+          DJVU_VERSION: ${{ inputs.version }}
+        run: |
+          set -o pipefail
+          ./scripts/build-djvulibre.sh 2>&1 | tee build/engine.log
+
+      - name: Collect logs
+        if: always()
+        run: |
+          mkdir -p ci-engine-logs
+          cp build/engine.log ci-engine-logs/ 2>/dev/null || true
+          cp build/djvulibre/logs/*.log ci-engine-logs/ 2>/dev/null || true
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: engine-logs
+          path: ci-engine-logs
+          retention-days: 14
+
+      - name: Publish logs on failure
+        if: failure()
+        continue-on-error: true
+        env:
+          CI_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/logs"
+          cd "$RUNNER_TEMP/logs"
+          git init -q
+          git config user.name "DJView CI"
+          git config user.email "ci@djview.local"
+          git checkout -q -b ci-logs
+          cp -R "$GITHUB_WORKSPACE/ci-engine-logs/." . 2>/dev/null || true
+          printf 'run: %s\ncommit: %s\n' "$GITHUB_RUN_ID" "$GITHUB_SHA" > README.txt
+          git add -A
+          git commit -q -m "engine logs: ${GITHUB_SHA}"
+          git push -q --force "https://x-access-token:${CI_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:ci-logs
+
+      - name: Publish XCFramework to engine-build branch
+        if: success()
+        continue-on-error: true
+        env:
+          CI_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/engine"
+          cd "$RUNNER_TEMP/engine"
+          git init -q
+          git config user.name "DJView CI"
+          git config user.email "ci@djview.local"
+          git checkout -q -b engine-build
+          mkdir -p Vendor
+          cp -R "$GITHUB_WORKSPACE/packages/DjVuKit/Vendor/DjVuLibre.xcframework" Vendor/
+          printf 'run: %s\ncommit: %s\n' "$GITHUB_RUN_ID" "$GITHUB_SHA" > README.txt
+          git add -A
+          git commit -q -m "engine build: ${GITHUB_SHA}"
+          git push -q --force "https://x-access-token:${CI_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:engine-build
+
+      - name: Upload XCFramework artifact
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: DjVuLibre.xcframework
+          path: packages/DjVuKit/Vendor/DjVuLibre.xcframework
+          retention-days: 30
