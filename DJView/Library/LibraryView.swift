@@ -1,0 +1,160 @@
+import SwiftUI
+import SwiftData
+import UniformTypeIdentifiers
+
+struct LibraryView: View {
+    @Environment(\.modelContext) private var context
+    @Query(sort: \Book.addedAt, order: .reverse) private var books: [Book]
+
+    @Binding var incomingURL: URL?
+
+    @State private var isImporterPresented = false
+    @State private var isImporting = false
+    @State private var importError: String?
+
+    private let columns = [
+        GridItem(.adaptive(minimum: 150, maximum: 220), spacing: 20)
+    ]
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                if books.isEmpty {
+                    emptyState
+                } else {
+                    LazyVGrid(columns: columns, spacing: 24) {
+                        ForEach(books) { book in
+                            NavigationLink {
+                                ReaderPlaceholderView(book: book)
+                            } label: {
+                                BookCell(book: book)
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                    .padding(20)
+                }
+            }
+            .accessibilityIdentifier("library.root")
+            .background(Color(.systemGroupedBackground))
+            .navigationTitle("Библиотека")
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        isImporterPresented = true
+                    } label: {
+                        Label("Импортировать", systemImage: "plus")
+                    }
+                    .accessibilityIdentifier("library.import")
+                }
+            }
+            .fileImporter(
+                isPresented: $isImporterPresented,
+                allowedContentTypes: [.djvu],
+                allowsMultipleSelection: true
+            ) { result in
+                handleImport(result)
+            }
+            .alert(
+                "Не удалось импортировать",
+                isPresented: Binding(
+                    get: { importError != nil },
+                    set: { newValue in
+                        if !newValue {
+                            importError = nil
+                        }
+                    }
+                )
+            ) {
+                Button("OK", role: .cancel) {
+                    importError = nil
+                }
+            } message: {
+                Text(importError ?? "")
+            }
+            .overlay {
+                if isImporting {
+                    ProgressView("Импорт…")
+                        .padding(20)
+                        .background(
+                            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                                .fill(.regularMaterial)
+                        )
+                }
+            }
+            .onChange(of: incomingURL) { _, newValue in
+                guard let url = newValue else { return }
+                incomingURL = nil
+                Task {
+                    await importURLs([url])
+                }
+            }
+        }
+    }
+
+    private var emptyState: some View {
+        VStack(spacing: 16) {
+            Image(systemName: "books.vertical")
+                .font(.system(size: 56, weight: .light))
+                .foregroundStyle(.secondary)
+            Text("Библиотека пуста")
+                .font(.title2.weight(.semibold))
+            Text("Добавьте книгу в формате DJVU, чтобы начать читать.")
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+            Button {
+                isImporterPresented = true
+            } label: {
+                Label("Импортировать книгу", systemImage: "plus")
+            }
+            .buttonStyle(.borderedProminent)
+            .controlSize(.large)
+            .accessibilityIdentifier("library.import.empty")
+        }
+        .padding(40)
+        .frame(maxWidth: .infinity, minHeight: 420)
+        .accessibilityIdentifier("library.empty")
+    }
+
+    private func handleImport(_ result: Result<[URL], Error>) {
+        switch result {
+        case .failure(let error):
+            importError = error.localizedDescription
+        case .success(let urls):
+            Task {
+                await importURLs(urls)
+            }
+        }
+    }
+
+    @MainActor
+    private func importURLs(_ urls: [URL]) async {
+        guard !urls.isEmpty else { return }
+        isImporting = true
+        defer { isImporting = false }
+
+        var failures: [String] = []
+
+        for url in urls {
+            do {
+                let imported = try await Task.detached(priority: .userInitiated) {
+                    try BookImporter.importBook(from: url)
+                }.value
+
+                let book = Book(
+                    title: imported.title,
+                    fileName: imported.fileName,
+                    relativePath: imported.relativePath
+                )
+                context.insert(book)
+                try context.save()
+            } catch {
+                failures.append("\(url.lastPathComponent): \(error.localizedDescription)")
+            }
+        }
+
+        if !failures.isEmpty {
+            importError = failures.joined(separator: "\n")
+        }
+    }
+}
