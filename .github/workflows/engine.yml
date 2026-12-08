@@ -32,6 +32,7 @@ jobs:
           DJVU_VERSION: ${{ inputs.version }}
         run: |
           set -o pipefail
+          mkdir -p build
           ./scripts/build-djvulibre.sh 2>&1 | tee build/engine.log
 
       - name: Collect logs
