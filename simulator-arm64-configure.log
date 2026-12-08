@@ -1,0 +1,247 @@
+checking build system type... x86_64-apple-darwin
+checking host system type... aarch64-apple-darwin
+checking for a BSD-compatible install... /usr/bin/install -c
+checking whether sleep supports fractional seconds... yes
+checking filesystem timestamp resolution... 2
+checking whether build environment is sane... yes
+checking for arm64-apple-darwin-strip... /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip
+checking for a race-free mkdir -p... mkdir -p
+checking for gawk... no
+checking for mawk... no
+checking for nawk... no
+checking for awk... awk
+checking whether make sets $(MAKE)... yes
+checking whether make supports nested variables... yes
+checking xargs -n works... yes
+checking whether UID '501' is supported by ustar format... yes
+checking whether GID '20' is supported by ustar format... yes
+checking how to create a ustar tar archive... gnutar
+checking whether make supports the include directive... yes (GNU style)
+checking for arm64-apple-darwin-gcc... /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang
+checking whether the C compiler works... yes
+checking for C compiler default output file name... a.out
+checking for suffix of executables... 
+checking whether we are cross compiling... yes
+checking for suffix of object files... o
+checking whether the compiler supports GNU C... yes
+checking whether /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang accepts -g... yes
+checking for /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang option to enable C23 features... -std=gnu23
+checking whether /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -std=gnu23 understands -c and -o together... yes
+checking dependency style of /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -std=gnu23... gcc3
+checking for arm64-apple-darwin-ar... /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ar
+checking the archiver (/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ar) interface... ar
+checking how to print strings... printf
+checking for a sed that does not truncate output... /usr/bin/sed
+checking for grep that handles long lines and -e... /usr/bin/grep
+checking for egrep... /usr/bin/grep -E
+checking for fgrep... /usr/bin/grep -F
+checking for ld used by /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -std=gnu23... /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld
+checking if the linker (/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld) is GNU ld... no
+checking for BSD- or MS-compatible name lister (nm)... no
+checking for arm64-apple-darwin-dumpbin... no
+checking for arm64-apple-darwin-link... no
+checking for dumpbin... no
+checking for link... link -dump
+configure: WARNING: using cross tools not prefixed with host triplet
+checking the name lister (nm) interface... BSD nm
+checking whether ln -s works... yes
+checking the maximum length of command line arguments... 786432
+checking how to convert x86_64-apple-darwin file names to aarch64-apple-darwin format... func_convert_file_noop
+checking how to convert x86_64-apple-darwin file names to toolchain format... func_convert_file_noop
+checking for /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld option to reload object files... -r
+checking for file... file
+checking for arm64-apple-darwin-objdump... no
+checking for objdump... objdump
+checking how to recognize dependent libraries... pass_all
+checking for arm64-apple-darwin-dlltool... no
+checking for dlltool... no
+checking how to associate runtime and link libraries... printf %s\n
+checking for arm64-apple-darwin-ranlib... /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib
+checking for arm64-apple-darwin-ar... (cached) /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ar
+checking for archiver @FILE support... no
+checking for arm64-apple-darwin-strip... (cached) /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip
+checking command to parse nm output from /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -std=gnu23 object... ok
+checking for sysroot... no
+checking for a working dd... /bin/dd
+checking how to truncate binary pipes... /bin/dd bs=4096 count=1
+checking for arm64-apple-darwin-mt... no
+checking for mt... no
+checking if : is a manifest tool... no
+checking for arm64-apple-darwin-dsymutil... no
+checking for dsymutil... dsymutil
+checking for arm64-apple-darwin-nmedit... no
+checking for nmedit... nmedit
+checking for arm64-apple-darwin-lipo... no
+checking for lipo... lipo
+checking for arm64-apple-darwin-otool... no
+checking for otool... otool
+checking for arm64-apple-darwin-otool64... no
+checking for otool64... no
+checking for -single_module linker flag... ld: warning: -single_module is obsolete
+no
+checking for -no_fixup_chains linker flag... yes
+checking for -exported_symbols_list linker flag... yes
+checking for -force_load linker flag... yes
+checking for stdio.h... yes
+checking for stdlib.h... yes
+checking for string.h... yes
+checking for inttypes.h... yes
+checking for stdint.h... yes
+checking for strings.h... yes
+checking for sys/stat.h... yes
+checking for sys/types.h... yes
+checking for unistd.h... yes
+checking for dlfcn.h... yes
+checking which variant of shared library versioning to provide... (default) aix
+checking for objdir... .libs
+checking if /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -std=gnu23 supports -fno-rtti -fno-exceptions... yes
+checking for /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -std=gnu23 option to produce PIC... -fno-common -DPIC
+checking if /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -std=gnu23 PIC flag -fno-common -DPIC works... yes
+checking if /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -std=gnu23 static flag -static works... no
+checking if /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -std=gnu23 supports -c -o file.o... yes
+checking if /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -std=gnu23 supports -c -o file.o... (cached) yes
+checking whether the /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -std=gnu23 linker (/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld) supports shared libraries... yes
+checking dynamic linker characteristics... darwin dyld
+checking how to hardcode library paths into programs... immediate
+checking whether stripping libraries is possible... yes
+checking if libtool supports shared libraries... yes
+checking whether to build shared libraries... no
+checking whether to build static libraries... yes
+checking for /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -std=gnu23 options to detect undeclared functions... none needed
+checking for /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -std=gnu23 options to ignore future-version functions... -Werror=unguarded-availability-new
+checking whether _WIN32 is declared... no
+checking whether __APPLE__ is declared... yes
+checking whether make sets $(MAKE)... (cached) yes
+checking whether ln -s works... yes
+checking for a sed that does not truncate output... (cached) /usr/bin/sed
+checking for touch... /usr/bin/touch
+checking for rsvg-convert... false
+checking for inkscape... false
+checking for convert... false
+checking for rm... /bin/rm
+checking for arm64-apple-darwin-gcc... (cached) /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang
+checking whether the compiler supports GNU C... (cached) yes
+checking whether /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang accepts -g... (cached) yes
+checking for /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang option to enable C23 features... (cached) -std=gnu23
+checking whether /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -std=gnu23 understands -c and -o together... (cached) yes
+checking dependency style of /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -std=gnu23... (cached) gcc3
+checking whether the compiler supports GNU C++... yes
+checking whether /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++ accepts -g... yes
+checking dependency style of /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++... gcc3
+checking how to run the C++ preprocessor... /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++ -E
+checking for ld used by /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++... /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld
+checking if the linker (/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld) is GNU ld... no
+checking whether the /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++ linker (/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld) supports shared libraries... yes
+checking for /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++ option to produce PIC... -fno-common -DPIC
+checking if /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++ PIC flag -fno-common -DPIC works... yes
+checking if /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++ static flag -static works... no
+checking if /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++ supports -c -o file.o... yes
+checking if /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++ supports -c -o file.o... (cached) yes
+checking whether the /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++ linker (/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld) supports shared libraries... yes
+checking dynamic linker characteristics... darwin dyld
+checking how to hardcode library paths into programs... immediate
+checking if /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++ accepts -O3... yes
+checking if /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++ accepts -O3... yes
+checking if /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++ accepts -Wall... yes
+checking if /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++ accepts -Wall... yes
+checking whether the compiler recognizes bool as a built-in type... yes
+checking whether the compiler supports exceptions... yes
+checking whether the compiler recognizes typename... yes
+checking whether the compiler comes with standard includes... yes
+checking whether the compiler implements namespaces... yes
+checking whether the compiler supports member templates... yes
+checking whether the compiler supports intel atomic builtins... no
+checking whether the compiler supports keyword __thread... yes
+checking for sqrt in -lm... yes
+checking for dirent.h that defines DIR... yes
+checking for library containing opendir... none required
+checking for sys/time.h... yes
+checking for sys/param.h... yes
+checking for vfork.h... no
+checking for sys/wait.h that is POSIX.1 compatible... yes
+checking for wchar.h... yes
+checking for wctype.h... yes
+checking for sys/mman.h... yes
+checking for iconv.h... yes
+checking for getopt.h... yes
+checking for langinfo.h... yes
+checking for sched.h... yes
+checking for new.h... no
+checking for stdint.h... (cached) yes
+checking for inttypes.h... (cached) yes
+checking for sys/ipc.h... yes
+checking for sys/shm.h... yes
+checking for int16_t... yes
+checking for int32_t... yes
+checking for uint16_t... yes
+checking for uint32_t... yes
+checking for wchar_t... yes
+checking for long long int... yes
+checking for mbstate_t... yes
+checking for /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -std=gnu23 option to support large files... none needed
+checking for getpagesize... yes
+checking for fork... yes
+checking for vfork... yes
+checking for working mmap... no
+checking for pid_t... yes
+checking for working fork... cross
+configure: WARNING: result yes guessed because of cross compilation
+checking for working vfork... (cached) yes
+checking for declarations of fseeko and ftello... yes
+checking for wcrtomb... yes
+checking for iswspace... yes
+checking for setenv... yes
+checking for nl_langinfo... yes
+checking for putc_unlocked... yes
+checking for strerror... yes
+checking for vsnprintf... yes
+checking for gethostname... yes
+checking for strftime... yes
+checking for getpwuid... yes
+checking for sigaction... yes
+checking for mkstemp... yes
+checking for sched_yield... yes
+checking for iconv... no
+checking for pthread.h... yes
+checking for the pthreads library -lpthreads... no
+checking whether pthreads work without any flags... yes
+checking if more special flags are required for pthreads... no
+checking for jpeg library... no
+checking for libjpeg... no
+checking for the libtiff library... no
+checking for libtiff... no
+checking that generated files are newer than configure... done
+configure: creating ./config.status
+config.status: creating Makefile
+config.status: creating libdjvu/Makefile
+config.status: creating tools/Makefile
+config.status: creating xmltools/Makefile
+config.status: creating share/Makefile
+config.status: creating desktopfiles/Makefile
+config.status: creating config.h
+config.status: executing depfiles commands
+config.status: executing libtool commands
+
+djvulibre 3.5.27
+
+Configuration Options Summary:
+
+  OS.................: darwin
+  Win32 support......: no
+  Pthread support....: yes
+  Iconv support......: no
+  JPEG support.......: no
+  TIFF support.......: no
+  XML tools..........: no
+  Desktop files......: no
+  Icon generation....: no
+
+Compilation..........: make (or gmake)
+  CPPFLAGS...........: 
+  CFLAGS.............:  -arch arm64 -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -mios-simulator-version-min=17.0 -fcommon -fPIC -DNDEBUG -O3 -Wall -DNDEBUG
+  CXXFLAGS...........:  -arch arm64 -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -mios-simulator-version-min=17.0 -fcommon -fPIC -DNDEBUG -std=c++11 -O3 -Wall -DNDEBUG
+  LDFLAGS............: -arch arm64 -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -mios-simulator-version-min=17.0 -O2 -fcommon -fPIC -DNDEBUG
+
+Installation...........: make install (as root if needed, with 'su' or 'sudo')
+  prefix...............: /Users/runner/work/DJView/DJView/build/djvulibre/simulator-arm64/prefix
+

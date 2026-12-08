@@ -1,0 +1,29 @@
+==> DjVuLibre 3.5.27.1
+Cloning into '/Users/runner/work/DJView/DJView/build/djvulibre/src'...
+glibtoolize: putting auxiliary files in AC_CONFIG_AUX_DIR, 'config'.
+glibtoolize: copying file 'config/ltmain.sh'
+glibtoolize: putting macros in AC_CONFIG_MACRO_DIRS, 'config'.
+glibtoolize: copying file 'config/libtool.m4'
+glibtoolize: copying file 'config/ltoptions.m4'
+glibtoolize: copying file 'config/ltsugar.m4'
+glibtoolize: copying file 'config/ltversion.m4'
+glibtoolize: copying file 'config/lt~obsolete.m4'
+configure.ac:41: warning: The macro 'AC_CONFIG_HEADER' is obsolete.
+configure.ac:41: You should run autoupdate.
+./lib/autoconf/status.m4:719: AC_CONFIG_HEADER is expanded from...
+configure.ac:41: the top level
+configure.ac:159: warning: The macro 'AC_HEADER_TIME' is obsolete.
+configure.ac:159: You should run autoupdate.
+./lib/autoconf/headers.m4:703: AC_HEADER_TIME is expanded from...
+configure.ac:159: the top level
+configure.ac:46: installing 'config/ar-lib'
+configure.ac:46: installing 'config/compile'
+configure.ac:42: installing 'config/config.guess'
+configure.ac:42: installing 'config/config.sub'
+configure.ac:44: installing 'config/install-sh'
+configure.ac:44: installing 'config/missing'
+Makefile.am: installing './INSTALL'
+libdjvu/Makefile.am: installing 'config/depcomp'
+==> device-arm64 (iphoneos/arm64)
+==> simulator-arm64 (iphonesimulator/arm64)
+==> simulator-x86_64 (iphonesimulator/x86_64)

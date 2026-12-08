@@ -1,0 +1,413 @@
+  CXX      libdjvulibre_la-Arrays.lo
+  CXX      libdjvulibre_la-BSByteStream.lo
+  CXX      libdjvulibre_la-BSEncodeByteStream.lo
+  CXX      libdjvulibre_la-ByteStream.lo
+  CXX      libdjvulibre_la-DataPool.lo
+  CXX      libdjvulibre_la-DjVmDir.lo
+  CXX      libdjvulibre_la-DjVmDir0.lo
+  CXX      libdjvulibre_la-DjVmDoc.lo
+  CXX      libdjvulibre_la-DjVmNav.lo
+  CXX      libdjvulibre_la-DjVuAnno.lo
+  CXX      libdjvulibre_la-DjVuDocEditor.lo
+  CXX      libdjvulibre_la-DjVuDocument.lo
+DjVuAnno.cpp:234:11: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+  234 |           sprintf(buf,"\\%03o", (int)(((unsigned char*)data)[span]));
+      |           ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/usr/include/sys/cdefs.h:218:48: note: expanded from macro '__deprecated_msg'
+  218 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+  CXX      libdjvulibre_la-DjVuDumpHelper.lo
+In file included from DjVuDocEditor.cpp:63:
+In file included from ./DjVuDocEditor.h:66:
+In file included from ./DjVuDocument.h:66:
+In file included from ./DjVuPort.h:67:
+In file included from ./GURL.h:66:
+In file included from ./GString.h:109:
+./GContainer.h:851:10: warning: destination for this 'memset' call is a pointer to class containing a dynamic class 'GURL'; vtable pointer will be overwritten [-Wdynamic-class-memaccess]
+  851 |   memset(n, 0, sizeof(LNode ));
+      |   ~~~~~~ ^
+./GContainer.h:962:35: note: in instantiation of member function 'DJVU::GListImpl<DJVU::GURL>::newnode' requested here
+  962 |     { GListImpl<TI>::append(this->newnode((const TI&)elt)); }
+      |                                   ^
+DjVuDocEditor.cpp:877:9: note: in instantiation of member function 'DJVU::GListTemplate<DJVU::GURL, DJVU::GURL>::append' requested here
+  877 |    list.append(file_url);
+      |         ^
+./GContainer.h:851:10: note: explicitly cast the pointer to silence this warning
+  851 |   memset(n, 0, sizeof(LNode ));
+      |          ^
+      |          (void*)
+In file included from DjVuDocument.cpp:63:
+In file included from ./DjVuDocument.h:66:
+In file included from ./DjVuPort.h:67:
+In file included from ./GURL.h:66:
+In file included from ./GString.h:109:
+./GContainer.h:851:10: warning: destination for this 'memset' call is a pointer to class containing a dynamic class 'GURL'; vtable pointer will be overwritten [-Wdynamic-class-memaccess]
+  851 |   memset(n, 0, sizeof(LNode ));
+      |   ~~~~~~ ^
+./GContainer.h:962:35: note: in instantiation of member function 'DJVU::GListImpl<DJVU::GURL>::newnode' requested here
+  962 |     { GListImpl<TI>::append(this->newnode((const TI&)elt)); }
+      |                                   ^
+DjVuDocument.cpp:1671:17: note: in instantiation of member function 'DJVU::GListTemplate<DJVU::GURL, DJVU::GURL>::append' requested here
+ 1671 |       url_names.append(map.key(j));
+      |                 ^
+./GContainer.h:851:10: note: explicitly cast the pointer to silence this warning
+  851 |   memset(n, 0, sizeof(LNode ));
+      |          ^
+      |          (void*)
+  CXX      libdjvulibre_la-DjVuErrorList.lo
+1 warning generated.
+  CXX      libdjvulibre_la-DjVuFile.lo
+  CXX      libdjvulibre_la-DjVuFileCache.lo
+  CXX      libdjvulibre_la-DjVuGlobal.lo
+1 warning generated.
+  CXX      libdjvulibre_la-DjVuGlobalMemory.lo
+1 warning generated.
+  CXX      libdjvulibre_la-DjVuImage.lo
+  CXX      libdjvulibre_la-DjVuInfo.lo
+  CXX      libdjvulibre_la-DjVuMessage.lo
+In file included from DjVuImage.cpp:64:
+In file included from ./GScaler.h:70:
+./GBitmap.h:623:3: warning: 'register' storage class specifier is deprecated and incompatible with C++17 [-Wdeprecated-register]
+  623 |   register int z=*data++;
+      |   ^~~~~~~~
+./GBitmap.h:631:3: warning: 'register' storage class specifier is deprecated and incompatible with C++17 [-Wdeprecated-register]
+  631 |   register int z=*data++;
+      |   ^~~~~~~~
+  CXX      libdjvulibre_la-DjVuMessageLite.lo
+In file included from DjVuMessage.cpp:66:
+In file included from ./DjVuMessage.h:72:
+In file included from ./DjVuMessageLite.h:71:
+In file included from ./GString.h:109:
+./GContainer.h:851:10: warning: destination for this 'memset' call is a pointer to class containing a dynamic class 'GURL'; vtable pointer will be overwritten [-Wdynamic-class-memaccess]
+  851 |   memset(n, 0, sizeof(LNode ));
+      |   ~~~~~~ ^
+./GContainer.h:962:35: note: in instantiation of member function 'DJVU::GListImpl<DJVU::GURL>::newnode' requested here
+  962 |     { GListImpl<TI>::append(this->newnode((const TI&)elt)); }
+      |                                   ^
+DjVuMessage.cpp:198:16: note: in instantiation of member function 'DJVU::GListTemplate<DJVU::GURL, DJVU::GURL>::append' requested here
+  198 |         retval.append(GURL::Filename::Native(p.substr(from,to-from)));
+      |                ^
+./GContainer.h:851:10: note: explicitly cast the pointer to silence this warning
+  851 |   memset(n, 0, sizeof(LNode ));
+      |          ^
+      |          (void*)
+  CXX      libdjvulibre_la-DjVuNavDir.lo
+1 warning generated.
+  CXX      libdjvulibre_la-DjVuPalette.lo
+  CXX      libdjvulibre_la-DjVuPort.lo
+2 warnings generated.
+  CXX      libdjvulibre_la-DjVuText.lo
+  CXX      libdjvulibre_la-DjVuToPS.lo
+  CXX      libdjvulibre_la-GBitmap.lo
+In file included from DjVuToPS.cpp:71:
+./GBitmap.h:623:3: warning: 'register' storage class specifier is deprecated and incompatible with C++17 [-Wdeprecated-register]
+  623 |   register int z=*data++;
+      |   ^~~~~~~~
+./GBitmap.h:631:3: warning: 'register' storage class specifier is deprecated and incompatible with C++17 [-Wdeprecated-register]
+  631 |   register int z=*data++;
+      |   ^~~~~~~~
+In file included from GBitmap.cpp:63:
+./GBitmap.h:623:3: warning: 'register' storage class specifier is deprecated and incompatible with C++17 [-Wdeprecated-register]
+  623 |   register int z=*data++;
+      |   ^~~~~~~~
+./GBitmap.h:631:3: warning: 'register' storage class specifier is deprecated and incompatible with C++17 [-Wdeprecated-register]
+  631 |   register int z=*data++;
+      |   ^~~~~~~~
+DjVuToPS.cpp:1916:11: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+ 1916 |           sprintf(buffer,"\\%03o", *(unsigned char*)data);
+      |           ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/usr/include/sys/cdefs.h:218:48: note: expanded from macro '__deprecated_msg'
+  218 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+  CXX      libdjvulibre_la-GContainer.lo
+  CXX      libdjvulibre_la-GException.lo
+  CXX      libdjvulibre_la-GIFFManager.lo
+  CXX      libdjvulibre_la-GMapAreas.lo
+2 warnings generated.
+  CXX      libdjvulibre_la-GOS.lo
+GMapAreas.cpp:267:11: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+  267 |           sprintf(buf,"\\%03o", (int)(((unsigned char*)data)[span]));
+      |           ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/usr/include/sys/cdefs.h:218:48: note: expanded from macro '__deprecated_msg'
+  218 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+GOS.cpp:157:19: warning: unused variable 'slash' [-Wunused-const-variable]
+  157 | static const char slash='/';
+      |                   ^~~~~
+GOS.cpp:158:19: warning: unused variable 'percent' [-Wunused-const-variable]
+  158 | static const char percent='%';
+      |                   ^~~~~~~
+GOS.cpp:159:19: warning: unused variable 'backslash' [-Wunused-const-variable]
+  159 | static const char backslash='\\';
+      |                   ^~~~~~~~~
+GOS.cpp:160:19: warning: unused variable 'colon' [-Wunused-const-variable]
+  160 | static const char colon=':';
+      |                   ^~~~~
+GOS.cpp:162:19: warning: unused variable 'nillchar' [-Wunused-const-variable]
+  162 | static const char nillchar=0;
+      |                   ^~~~~~~~
+5 warnings generated.
+  CXX      libdjvulibre_la-GPixmap.lo
+In file included from GPixmap.cpp:74:
+./GBitmap.h:623:3: warning: 'register' storage class specifier is deprecated and incompatible with C++17 [-Wdeprecated-register]
+  623 |   register int z=*data++;
+      |   ^~~~~~~~
+./GBitmap.h:631:3: warning: 'register' storage class specifier is deprecated and incompatible with C++17 [-Wdeprecated-register]
+  631 |   register int z=*data++;
+      |   ^~~~~~~~
+  CXX      libdjvulibre_la-GRect.lo
+3 warnings generated.
+  CXX      libdjvulibre_la-GScaler.lo
+1 warning generated.
+  CXX      libdjvulibre_la-GSmartPointer.lo
+  CXX      libdjvulibre_la-GString.lo
+In file included from GScaler.cpp:67:
+In file included from ./GScaler.h:70:
+./GBitmap.h:623:3: warning: 'register' storage class specifier is deprecated and incompatible with C++17 [-Wdeprecated-register]
+  623 |   register int z=*data++;
+      |   ^~~~~~~~
+./GBitmap.h:631:3: warning: 'register' storage class specifier is deprecated and incompatible with C++17 [-Wdeprecated-register]
+  631 |   register int z=*data++;
+      |   ^~~~~~~~
+GSmartPointer.cpp:93:5: warning: '~GPEnabled' has a non-throwing exception specification but can still throw [-Wexceptions]
+   93 |     G_THROW( ERR_MSG("GSmartPointer.suspicious") );
+      |     ^
+./GException.h:232:24: note: expanded from macro 'G_THROW'
+  232 | #  define G_THROW(msg) throw GException(msg,__FILE__,__LINE__,__PRETTY_FUNCTION__)
+      |                        ^
+GSmartPointer.cpp:90:12: note: destructor has a implicit non-throwing exception specification
+   90 | GPEnabled::~GPEnabled()
+      |            ^
+1 warning generated.
+  CXX      libdjvulibre_la-GThreads.lo
+GString.cpp:1868:21: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+ 1868 |                     sprintf((char *)r,"&#%lu;",(unsigned long)w0);
+      |                     ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/usr/include/sys/cdefs.h:218:48: note: expanded from macro '__deprecated_msg'
+  218 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+GString.cpp:2495:25: warning: overlapping comparisons always evaluate to true [-Wtautological-overlap-compare]
+ 2495 |         if(((W2>=0xDC00)||(W2<=0xDFFF))&&((U=(0x10000+((W1&0x3ff)<<10))|(W2&0x3ff))))
+      |             ~~~~~~~~~~~~^~~~~~~~~~~~~~
+GString.cpp:276:7: warning: private field 'category' is not used [-Wunused-private-field]
+  276 |   int category;
+      |       ^
+2 warnings generated.
+  CXX      libdjvulibre_la-GURL.lo
+  CXX      libdjvulibre_la-GUnicode.lo
+In file included from GURL.cpp:71:
+In file included from ./GOS.h:85:
+In file included from ./GString.h:109:
+./GContainer.h:851:10: warning: destination for this 'memset' call is a pointer to class containing a dynamic class 'GURL'; vtable pointer will be overwritten [-Wdynamic-class-memaccess]
+  851 |   memset(n, 0, sizeof(LNode ));
+      |   ~~~~~~ ^
+./GContainer.h:962:35: note: in instantiation of member function 'DJVU::GListImpl<DJVU::GURL>::newnode' requested here
+  962 |     { GListImpl<TI>::append(this->newnode((const TI&)elt)); }
+      |                                   ^
+GURL.cpp:1589:14: note: in instantiation of member function 'DJVU::GListTemplate<DJVU::GURL, DJVU::GURL>::append' requested here
+ 1589 |       retval.append(GURL::Native(de->d_name,*this));
+      |              ^
+./GContainer.h:851:10: note: explicitly cast the pointer to silence this warning
+  851 |   memset(n, 0, sizeof(LNode ));
+      |          ^
+      |          (void*)
+GURL.cpp:173:19: warning: unused variable 'backslash' [-Wunused-const-variable]
+  173 | static const char backslash='\\';  
+      |                   ^~~~~~~~~
+GURL.cpp:182:19: warning: unused variable 'nillchar' [-Wunused-const-variable]
+  182 | static const char nillchar=0;
+      |                   ^~~~~~~~
+2 warnings generated.
+  CXX      libdjvulibre_la-IFFByteStream.lo
+GUnicode.cpp:436:11: warning: variable 'len' set but not used [-Wunused-but-set-variable]
+  436 |       int len=0;
+      |           ^
+GUnicode.cpp:555:29: warning: overlapping comparisons always evaluate to true [-Wtautological-overlap-compare]
+  555 |             if(((W2>=0xDC00)||(W2<=0xDFFF))
+      |                 ~~~~~~~~~~~~^~~~~~~~~~~~~~
+GUnicode.cpp:592:31: warning: overlapping comparisons always evaluate to true [-Wtautological-overlap-compare]
+  592 |               if((C2MSB>=0xDC)||(C2MSB<=0xDF))
+      |                  ~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+GUnicode.cpp:630:31: warning: overlapping comparisons always evaluate to true [-Wtautological-overlap-compare]
+  630 |               if((C2MSB>=0xDC)||(C2MSB<=0xDF))
+      |                  ~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+4 warnings generated.
+  CXX      libdjvulibre_la-IW44EncodeCodec.lo
+  CXX      libdjvulibre_la-IW44Image.lo
+In file included from IW44EncodeCodec.cpp:74:
+./GBitmap.h:623:3: warning: 'register' storage class specifier is deprecated and incompatible with C++17 [-Wdeprecated-register]
+  623 |   register int z=*data++;
+      |   ^~~~~~~~
+./GBitmap.h:631:3: warning: 'register' storage class specifier is deprecated and incompatible with C++17 [-Wdeprecated-register]
+  631 |   register int z=*data++;
+      |   ^~~~~~~~
+IW44EncodeCodec.cpp:128:18: warning: unused variable 'iw_round' [-Wunused-const-variable]
+  128 | static const int iw_round  = (1<<(iw_shift-1));
+      |                  ^~~~~~~~
+3 warnings generated.
+In file included from IW44Image.cpp:74:
+./GBitmap.h:623:3: warning: 'register' storage class specifier is deprecated and incompatible with C++17 [-Wdeprecated-register]
+  623 |   register int z=*data++;
+      |   ^~~~~~~~
+./GBitmap.h:631:3: warning: 'register' storage class specifier is deprecated and incompatible with C++17 [-Wdeprecated-register]
+  631 |   register int z=*data++;
+      |   ^~~~~~~~
+  CXX      libdjvulibre_la-JB2EncodeCodec.lo
+IW44Image.cpp:128:20: warning: unused variable 'iw_norm' [-Wunused-const-variable]
+  128 | static const float iw_norm[16] = {
+      |                    ^~~~~~~
+In file included from JB2EncodeCodec.cpp:70:
+./GBitmap.h:623:3: warning: 'register' storage class specifier is deprecated and incompatible with C++17 [-Wdeprecated-register]
+  623 |   register int z=*data++;
+      |   ^~~~~~~~
+./GBitmap.h:631:3: warning: 'register' storage class specifier is deprecated and incompatible with C++17 [-Wdeprecated-register]
+  631 |   register int z=*data++;
+      |   ^~~~~~~~
+3 warnings generated.
+  CXX      libdjvulibre_la-JB2Image.lo
+2 warnings generated.
+  CXX      libdjvulibre_la-JPEGDecoder.lo
+  CXX      libdjvulibre_la-MMRDecoder.lo
+In file included from JB2Image.cpp:70:
+./GBitmap.h:623:3: warning: 'register' storage class specifier is deprecated and incompatible with C++17 [-Wdeprecated-register]
+  623 |   register int z=*data++;
+      |   ^~~~~~~~
+./GBitmap.h:631:3: warning: 'register' storage class specifier is deprecated and incompatible with C++17 [-Wdeprecated-register]
+  631 |   register int z=*data++;
+      |   ^~~~~~~~
+3 warnings generated.
+  CXX      libdjvulibre_la-MMX.lo
+In file included from MMRDecoder.cpp:66:
+./GBitmap.h:623:3: warning: 'register' storage class specifier is deprecated and incompatible with C++17 [-Wdeprecated-register]
+  623 |   register int z=*data++;
+      |   ^~~~~~~~
+./GBitmap.h:631:3: warning: 'register' storage class specifier is deprecated and incompatible with C++17 [-Wdeprecated-register]
+  631 |   register int z=*data++;
+      |   ^~~~~~~~
+  CXX      libdjvulibre_la-UnicodeByteStream.lo
+3 warnings generated.
+  CXX      libdjvulibre_la-XMLParser.lo
+2 warnings generated.
+  CXX      libdjvulibre_la-XMLTags.lo
+2 warnings generated.
+  CXX      libdjvulibre_la-ZPCodec.lo
+  CXX      libdjvulibre_la-atomic.lo
+  CXX      libdjvulibre_la-ddjvuapi.lo
+  CXX      libdjvulibre_la-debug.lo
+  CXX      libdjvulibre_la-miniexp.lo
+  PC       ddjvuapi.pc
+In file included from ddjvuapi.cpp:97:
+./GBitmap.h:623:3: warning: 'register' storage class specifier is deprecated and incompatible with C++17 [-Wdeprecated-register]
+  623 |   register int z=*data++;
+      |   ^~~~~~~~
+./GBitmap.h:631:3: warning: 'register' storage class specifier is deprecated and incompatible with C++17 [-Wdeprecated-register]
+  631 |   register int z=*data++;
+      |   ^~~~~~~~
+miniexp.cpp:898:3: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+  898 |   sprintf(res,"#%s:<%p>",cname,this);
+      |   ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/usr/include/sys/cdefs.h:218:48: note: expanded from macro '__deprecated_msg'
+  218 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+miniexp.cpp:1044:17: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+ 1044 |                 sprintf(buffer,"u%04X", c);
+      |                 ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/usr/include/sys/cdefs.h:218:48: note: expanded from macro '__deprecated_msg'
+  218 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+miniexp.cpp:1046:17: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+ 1046 |                 sprintf(buffer,"U%06X", c);
+      |                 ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/usr/include/sys/cdefs.h:218:48: note: expanded from macro '__deprecated_msg'
+  218 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+miniexp.cpp:1048:17: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+ 1048 |                 sprintf(buffer,"u%04X\\u%04X", 
+      |                 ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/usr/include/sys/cdefs.h:218:48: note: expanded from macro '__deprecated_msg'
+  218 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+miniexp.cpp:1053:13: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+ 1053 |             sprintf(buffer, "%03o", c);
+      |             ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/usr/include/sys/cdefs.h:218:48: note: expanded from macro '__deprecated_msg'
+  218 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+miniexp.cpp:1048:17: warning: 'sprintf' will always overflow; destination buffer has size 10, but format string expands to at least 12 [-Wformat-overflow]
+ 1048 |                 sprintf(buffer,"u%04X\\u%04X", 
+      |                 ^
+miniexp.cpp:1200:3: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+ 1200 |   sprintf(r,"%f",val);
+      |   ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/usr/include/sys/cdefs.h:218:48: note: expanded from macro '__deprecated_msg'
+  218 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+miniexp.cpp:1202:5: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+ 1202 |     sprintf(r,"+%f",val);
+      |     ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/usr/include/sys/cdefs.h:218:48: note: expanded from macro '__deprecated_msg'
+  218 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+miniexp.cpp:1408:7: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+ 1408 |       sprintf(buffer, "%d", miniexp_to_int(p));
+      |       ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/usr/include/sys/cdefs.h:218:48: note: expanded from macro '__deprecated_msg'
+  218 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+ddjvuapi.cpp:3738:15: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+ 3738 |               sprintf(anno_dat.buf,"%03o", c);
+      |               ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/usr/include/sys/cdefs.h:218:48: note: expanded from macro '__deprecated_msg'
+  218 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+ddjvuapi.cpp:3747:15: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+ 3747 |               sprintf(anno_dat.buf,"\\%03o", c);
+      |               ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/usr/include/sys/cdefs.h:218:48: note: expanded from macro '__deprecated_msg'
+  218 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+9 warnings generated.
+4 warnings generated.
+  CXXLD    libdjvulibre.la
