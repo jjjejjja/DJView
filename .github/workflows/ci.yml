@@ -64,9 +64,12 @@ jobs:
         continue-on-error: true
         run: |
           mkdir -p ci-shots
-          xcrun xcresulttool export attachments \
-            --path build/TestResults.xcresult \
-            --output-path ci-shots
+          if [ -d build/TestResults.xcresult ]; then
+            xcrun xcresulttool export attachments \
+              --path build/TestResults.xcresult \
+              --output-path ci-shots \
+              > ci-shots/xcresult-export.log 2>&1 || true
+          fi
           find ci-shots -maxdepth 3 -type f | sort
 
       - name: Direct simulator screenshots
@@ -80,8 +83,9 @@ jobs:
             xcrun simctl boot "$UDID" 2>/dev/null || true
             xcrun simctl bootstatus "$UDID" -b
             xcrun simctl install "$UDID" "$APP"
+            xcrun simctl terminate "$UDID" com.djview.reader 2>/dev/null || true
             xcrun simctl launch "$UDID" com.djview.reader
-            sleep 4
+            sleep 8
             xcrun simctl io "$UDID" screenshot ci-shots/library-portrait.png
           else
             echo "Приложение не собрано, скриншоты пропущены"
@@ -119,7 +123,6 @@ jobs:
           name: test-results
           path: |
             build/xcodebuild.log
-            build/TestResults.xcresult
             ci-shots
           retention-days: 14
 

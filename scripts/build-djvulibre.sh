@@ -64,7 +64,7 @@ build_slice() {
 
   rm -rf "$dir"
   mkdir -p "$dir"
-  cp -R "$SRC" "$dir/src"
+  cp -Rp "$SRC" "$dir/src"
   rm -rf "$dir/src/.git"
 
   ( cd "$dir/src" && ./configure \
@@ -75,7 +75,6 @@ build_slice() {
       --enable-static \
       --disable-xmltools \
       --disable-desktopfiles \
-      --without-x \
       CC="$cc" \
       CXX="$cxx" \
       AR="$ar" \
@@ -85,6 +84,10 @@ build_slice() {
       CXXFLAGS="$flags -std=c++11" \
       LDFLAGS="$flags" \
       > "${LOG_DIR}/${name}-configure.log" 2>&1 )
+
+  # cp -R меняет mtime, из-за чего make уходит в am--refresh и запускает
+  # configure параллельно с самим собой. Выравниваем метки времени.
+  find "$dir/src" -exec touch -t 200001010101.01 {} +
 
   make -C "$dir/src/libdjvu" -j"$(sysctl -n hw.ncpu)" \
       > "${LOG_DIR}/${name}-build.log" 2>&1
