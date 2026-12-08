@@ -60,6 +60,14 @@ build_slice() {
 
   local flags="-arch ${arch} -isysroot ${sdkpath} ${platform_flag}${MIN_IOS} -O2 -fcommon -fPIC -DNDEBUG"
 
+  # Для x86_64-симулятора host и build совпадают, и configure решает,
+  # что сборка нативная, после чего пытается запустить iOS-бинарник.
+  # Другой host OS заставляет его включить режим кросс-компиляции.
+  local host="${arch}-apple-darwin"
+  if [ "$arch" = "x86_64" ]; then
+    host="x86_64-apple-ios"
+  fi
+
   echo "==> ${name} (${sdk}/${arch})"
 
   rm -rf "$dir"
@@ -68,7 +76,7 @@ build_slice() {
   rm -rf "$dir/src/.git"
 
   ( cd "$dir/src" && ./configure \
-      --host="${arch}-apple-darwin" \
+      --host="${host}" \
       --build="$(uname -m)-apple-darwin" \
       --prefix="${dir}/prefix" \
       --disable-shared \
