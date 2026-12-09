@@ -13,7 +13,9 @@ final class AnnotationsSmokeUITests: XCTestCase {
         openReader(in: app)
 
         // Закладка
-        app.buttons["reader.bookmark"].tap()
+        let bookmarkButton = app.buttons["reader.bookmark"]
+        XCTAssertTrue(bookmarkButton.waitForExistence(timeout: 20), "Нет кнопки закладки")
+        bookmarkButton.tap()
         app.buttons["reader.bookmarks"].tap()
         XCTAssertTrue(
             app.staticTexts["Страница 1"].waitForExistence(timeout: 10),

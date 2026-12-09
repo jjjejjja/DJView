@@ -14,6 +14,7 @@ final class ReaderSmokeUITests: XCTestCase {
             .matching(identifier: "book.cell")
             .firstMatch
         XCTAssertTrue(cell.waitForExistence(timeout: 30), "Книга не появилась в библиотеке")
+        attachScreenshot(named: "09-library-with-cover")
         cell.tap()
 
         let pageLabel = app.staticTexts["reader.pageLabel"]

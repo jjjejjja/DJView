@@ -40,10 +40,10 @@ struct ReaderView: View {
         .navigationBarBackButtonHidden(true)
         .toolbar(.hidden, for: .navigationBar)
         .task {
-            await model.load()
             if annotations == nil {
                 annotations = AnnotationStore(context: context, book: model.book)
             }
+            await model.load()
         }
         .onChange(of: model.mode) { _, _ in
             model.persist(in: context)
