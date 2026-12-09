@@ -86,6 +86,48 @@ enum ReaderLayout {
         return pages
     }
 
+    /// Собирает логические страницы в экранные развороты.
+    ///
+    /// - `groupBySource == false`: обычный режим, первая страница отдельно,
+    ///   дальше пары подряд.
+    /// - `groupBySource == true`: скан-разворот, обе половины одной исходной
+    ///   страницы всегда показываются вместе, а портретные страницы — отдельно.
+    static func spreads(
+        from pages: [LogicalPage],
+        twoPage: Bool,
+        groupBySource: Bool
+    ) -> [[LogicalPage]] {
+        guard !pages.isEmpty else { return [] }
+        guard twoPage else { return pages.map { [$0] } }
+
+        if groupBySource {
+            var result: [[LogicalPage]] = []
+            for page in pages {
+                if var last = result.last,
+                   last.first?.sourcePage == page.sourcePage,
+                   last.count < 2 {
+                    last.append(page)
+                    result[result.count - 1] = last
+                } else {
+                    result.append([page])
+                }
+            }
+            return result
+        }
+
+        var result: [[LogicalPage]] = [[pages[0]]]
+        var index = 1
+        while index < pages.count {
+            var group = [pages[index]]
+            if index + 1 < pages.count {
+                group.append(pages[index + 1])
+            }
+            result.append(group)
+            index += 2
+        }
+        return result
+    }
+
     private static func isLandscape(_ info: DjVuPageInfo) -> Bool {
         guard info.height > 0 else { return false }
         return Double(info.width) / Double(info.height) >= landscapeThreshold

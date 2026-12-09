@@ -55,4 +55,50 @@ final class ReaderLayoutTests: XCTestCase {
             XCTAssertEqual(page.crop, CGRect(x: 0, y: 0, width: 1, height: 1))
         }
     }
+
+    func testSplitScanGroupsHalvesBySourcePage() {
+        let pages = [
+            logical(0, source: 0),
+            logical(1, source: 1),
+            logical(2, source: 2, crop: CGRect(x: 0, y: 0, width: 0.5, height: 1)),
+            logical(3, source: 2, crop: CGRect(x: 0.5, y: 0, width: 0.5, height: 1)),
+            logical(4, source: 3, crop: CGRect(x: 0, y: 0, width: 0.5, height: 1)),
+            logical(5, source: 3, crop: CGRect(x: 0.5, y: 0, width: 0.5, height: 1))
+        ]
+
+        let spreads = ReaderLayout.spreads(from: pages, twoPage: true, groupBySource: true)
+
+        XCTAssertEqual(spreads.count, 4)
+        XCTAssertEqual(spreads[0].map(\.logicalIndex), [0])
+        XCTAssertEqual(spreads[1].map(\.logicalIndex), [1])
+        XCTAssertEqual(spreads[2].map(\.logicalIndex), [2, 3])
+        XCTAssertEqual(spreads[3].map(\.logicalIndex), [4, 5])
+    }
+
+    func testNormalSpreadsPairConsecutivePages() {
+        let pages = (0..<5).map { logical($0, source: $0) }
+        let spreads = ReaderLayout.spreads(from: pages, twoPage: true, groupBySource: false)
+
+        XCTAssertEqual(spreads.map { $0.map(\.logicalIndex) }, [[0], [1, 2], [3, 4]])
+    }
+
+    func testSinglePageModeShowsEachLogicalPageAlone() {
+        let pages = (0..<3).map { logical($0, source: $0) }
+        let spreads = ReaderLayout.spreads(from: pages, twoPage: false, groupBySource: true)
+
+        XCTAssertEqual(spreads.map { $0.map(\.logicalIndex) }, [[0], [1], [2]])
+    }
+
+    private func logical(
+        _ logicalIndex: Int,
+        source: Int,
+        crop: CGRect = CGRect(x: 0, y: 0, width: 1, height: 1)
+    ) -> LogicalPage {
+        LogicalPage(
+            logicalIndex: logicalIndex,
+            sourcePage: source,
+            crop: crop,
+            pixelSize: CGSize(width: 1000, height: 1500)
+        )
+    }
 }

@@ -108,8 +108,7 @@ final class ReaderModel {
         }
         spreadIndex = Self.spreadIndex(
             forLogical: logical.logicalIndex,
-            spreads: spreads,
-            twoPage: isTwoPage
+            spreads: spreads
         )
     }
 
@@ -187,35 +186,22 @@ final class ReaderModel {
     }
 
     private func rebuildSpreads(anchor: Int) {
-        spreads = Self.buildSpreads(logicalPages, twoPage: isTwoPage)
-        spreadIndex = Self.spreadIndex(forLogical: anchor, spreads: spreads, twoPage: isTwoPage)
+        let resolved = ReaderLayout.resolvedMode(mode, infos: pageInfos)
+        spreads = ReaderLayout.spreads(
+            from: logicalPages,
+            twoPage: isTwoPage,
+            groupBySource: resolved == .splitSpread
+        )
+        spreadIndex = Self.spreadIndex(forLogical: anchor, spreads: spreads)
     }
 
-    private static func buildSpreads(_ pages: [LogicalPage], twoPage: Bool) -> [[LogicalPage]] {
-        guard !pages.isEmpty else { return [] }
-        guard twoPage else { return pages.map { [$0] } }
-
-        var result: [[LogicalPage]] = [[pages[0]]]
-        var index = 1
-        while index < pages.count {
-            var group = [pages[index]]
-            if index + 1 < pages.count {
-                group.append(pages[index + 1])
-            }
-            result.append(group)
-            index += 2
-        }
-        return result
-    }
-
-    private static func spreadIndex(forLogical logical: Int, spreads: [[LogicalPage]], twoPage: Bool) -> Int {
+    private static func spreadIndex(forLogical logical: Int, spreads: [[LogicalPage]]) -> Int {
         guard !spreads.isEmpty else { return 0 }
-        if !twoPage {
-            return min(max(0, logical), spreads.count - 1)
+        if let index = spreads.firstIndex(where: { spread in
+            spread.contains { $0.logicalIndex == logical }
+        }) {
+            return index
         }
-        if logical <= 0 {
-            return 0
-        }
-        return min((logical - 1) / 2 + 1, spreads.count - 1)
+        return logical <= 0 ? 0 : spreads.count - 1
     }
 }
