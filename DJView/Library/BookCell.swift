@@ -52,6 +52,14 @@ struct BookCell: View {
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .lineLimit(1)
+
+            if book.pageCount > 0, book.lastLogicalPage > 0 {
+                ProgressView(
+                    value: Double(min(book.lastLogicalPage, book.pageCount)),
+                    total: Double(book.pageCount)
+                )
+                .tint(.accentColor)
+            }
         }
         .accessibilityElement(children: .combine)
     }

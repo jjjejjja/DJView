@@ -14,14 +14,7 @@ final class AnnotationsSmokeUITests: XCTestCase {
 
         // Закладка
         app.buttons["reader.bookmark"].tap()
-        let addBookmark = app.buttons["Поставить закладку"]
-        if addBookmark.waitForExistence(timeout: 5) {
-            addBookmark.tap()
-        }
-        app.buttons["reader.bookmark"].tap()
-        let allBookmarks = app.buttons["Все закладки"]
-        XCTAssertTrue(allBookmarks.waitForExistence(timeout: 10), "Нет пункта списка закладок")
-        allBookmarks.tap()
+        app.buttons["reader.bookmarks"].tap()
         XCTAssertTrue(
             app.staticTexts["Страница 1"].waitForExistence(timeout: 10),
             "Закладка не появилась в списке"

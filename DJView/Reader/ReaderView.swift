@@ -67,6 +67,26 @@ struct ReaderView: View {
                     .presentationDetents([.medium, .large])
             }
         }
+        .background {
+            VStack {
+                Button("") { model.previous() }
+                    .keyboardShortcut(.leftArrow, modifiers: [])
+                Button("") { model.next() }
+                    .keyboardShortcut(.rightArrow, modifiers: [])
+                Button("") { model.next() }
+                    .keyboardShortcut(.space, modifiers: [])
+                Button("") { toggleCurrentBookmark() }
+                    .keyboardShortcut("b", modifiers: .command)
+            }
+            .opacity(0)
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+        }
+    }
+
+    private func toggleCurrentBookmark() {
+        guard let annotations, let page = model.currentSourcePage else { return }
+        annotations.toggleBookmark(sourcePage: page)
     }
 
     @ViewBuilder
@@ -177,19 +197,19 @@ struct ReaderView: View {
                 Spacer()
 
                 if let annotations {
-                    Menu {
-                        Button(isCurrentPageBookmarked ? "Удалить закладку" : "Поставить закладку") {
-                            if let page = model.currentSourcePage {
-                                annotations.toggleBookmark(sourcePage: page)
-                            }
-                        }
-                        Button("Все закладки") {
-                            isBookmarksPresented = true
-                        }
+                    Button {
+                        toggleCurrentBookmark()
                     } label: {
                         Image(systemName: isCurrentPageBookmarked ? "bookmark.fill" : "bookmark")
                     }
                     .accessibilityIdentifier("reader.bookmark")
+
+                    Button {
+                        isBookmarksPresented = true
+                    } label: {
+                        Image(systemName: "list.bullet")
+                    }
+                    .accessibilityIdentifier("reader.bookmarks")
 
                     Button {
                         isNotesPresented = true
