@@ -167,6 +167,7 @@ jobs:
       - name: Archive
         run: |
           set -o pipefail
+          mkdir -p build
           xcodebuild archive \
             -project DJView.xcodeproj \
             -scheme DJView \

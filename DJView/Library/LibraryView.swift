@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftData
+import Foundation
 import UniformTypeIdentifiers
 
 struct LibraryView: View {
@@ -31,6 +32,13 @@ struct LibraryView: View {
                             }
                             .buttonStyle(.plain)
                             .accessibilityIdentifier("book.cell")
+                            .contextMenu {
+                                Button(role: .destructive) {
+                                    deleteBook(book)
+                                } label: {
+                                    Label("Удалить", systemImage: "trash")
+                                }
+                            }
                         }
                     }
                     .padding(20)
@@ -92,6 +100,7 @@ struct LibraryView: View {
             }
             .task {
                 await seedForUITestsIfNeeded()
+                await loadMissingMetadata()
             }
         }
     }
@@ -154,6 +163,7 @@ struct LibraryView: View {
             )
             context.insert(book)
             try context.save()
+            await enrich(book)
         } catch {
             // Сидирование для UI-тестов не должно ронять приложение.
         }
@@ -180,6 +190,7 @@ struct LibraryView: View {
                 )
                 context.insert(book)
                 try context.save()
+                await enrich(book)
             } catch {
                 failures.append("\(url.lastPathComponent): \(error.localizedDescription)")
             }
@@ -188,5 +199,33 @@ struct LibraryView: View {
         if !failures.isEmpty {
             importError = failures.joined(separator: "\n")
         }
+    }
+
+    @MainActor
+    private func enrich(_ book: Book) async {
+        guard book.pageCount == 0 else { return }
+        guard let metadata = await BookMetadata.load(relativePath: book.relativePath) else {
+            return
+        }
+        book.pageCount = metadata.pageCount
+        book.coverData = metadata.coverData
+        book.layoutModeRaw = metadata.layoutMode.rawValue
+        try? context.save()
+    }
+
+    @MainActor
+    private func loadMissingMetadata() async {
+        guard let books = try? context.fetch(FetchDescriptor<Book>()) else { return }
+        for book in books where book.pageCount == 0 {
+            await enrich(book)
+        }
+    }
+
+    private func deleteBook(_ book: Book) {
+        if let fileURL = try? BookImporter.fileURL(for: book.relativePath) {
+            try? FileManager.default.removeItem(at: fileURL.deletingLastPathComponent())
+        }
+        context.delete(book)
+        try? context.save()
     }
 }

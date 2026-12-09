@@ -7,6 +7,6 @@ struct DJViewApp: App {
         WindowGroup {
             RootView()
         }
-        .modelContainer(for: Book.self)
+        .modelContainer(for: [Book.self, Bookmark.self, TextNote.self, InkPage.self])
     }
 }

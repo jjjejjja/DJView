@@ -3,8 +3,15 @@ import UIKit
 
 struct ReaderView: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.modelContext) private var context
     @State private var model: ReaderModel
+    @State private var annotations: AnnotationStore?
     @State private var isSettingsPresented = false
+    @State private var isBookmarksPresented = false
+    @State private var isNotesPresented = false
+    @State private var isAnnotating = false
+    @State private var penColor: PenColor = .red
+    @State private var isEraser = false
 
     init(book: Book) {
         _model = State(initialValue: ReaderModel(book: book))
@@ -17,16 +24,48 @@ struct ReaderView: View {
             if model.isChromeVisible {
                 chrome
             }
+            if isAnnotating {
+                VStack {
+                    Spacer()
+                    PenPalette(
+                        selected: $penColor,
+                        isEraser: $isEraser,
+                        onClose: { isAnnotating = false }
+                    )
+                    .padding(.bottom, 78)
+                }
+            }
         }
         .statusBarHidden(!model.isChromeVisible)
         .navigationBarBackButtonHidden(true)
         .toolbar(.hidden, for: .navigationBar)
         .task {
             await model.load()
+            if annotations == nil {
+                annotations = AnnotationStore(context: context, book: model.book)
+            }
+        }
+        .onChange(of: model.mode) { _, _ in
+            model.persist(in: context)
+        }
+        .onDisappear {
+            model.persist(in: context)
         }
         .sheet(isPresented: $isSettingsPresented) {
             ReaderSettingsSheet(model: model)
                 .presentationDetents([.medium])
+        }
+        .sheet(isPresented: $isBookmarksPresented) {
+            if let annotations {
+                BookmarksSheet(store: annotations, model: model)
+                    .presentationDetents([.medium, .large])
+            }
+        }
+        .sheet(isPresented: $isNotesPresented) {
+            if let annotations {
+                NotesSheet(store: annotations, model: model)
+                    .presentationDetents([.medium, .large])
+            }
         }
     }
 
@@ -68,6 +107,7 @@ struct ReaderView: View {
                     .onChange(of: model.spreadIndex) { _, _ in
                         let target = pixelSize(for: proxy.size)
                         model.prefetchNeighbors(displayPixelSize: target)
+                        model.persist(in: context)
                     }
             }
         }
@@ -79,14 +119,22 @@ struct ReaderView: View {
             set: { model.spreadIndex = $0 }
         )) {
             ForEach(Array(model.spreads.enumerated()), id: \.offset) { index, spread in
-                SpreadView(spread: spread, model: model)
-                    .tag(index)
+                SpreadView(
+                    spread: spread,
+                    model: model,
+                    annotations: annotations,
+                    isAnnotating: isAnnotating,
+                    penColor: penColor,
+                    isEraser: isEraser
+                )
+                .tag(index)
             }
         }
         .tabViewStyle(.page(indexDisplayMode: .never))
         .simultaneousGesture(
             SpatialTapGesture()
                 .onEnded { value in
+                    guard !isAnnotating else { return }
                     let relativeX = value.location.x / max(1, proxy.size.width)
                     if relativeX < 0.3 {
                         model.previous()
@@ -106,6 +154,11 @@ struct ReaderView: View {
         return CGSize(width: size.width * scale, height: size.height * scale)
     }
 
+    private var isCurrentPageBookmarked: Bool {
+        guard let annotations, let page = model.currentSourcePage else { return false }
+        return annotations.bookmark(for: page) != nil
+    }
+
     private var chrome: some View {
         VStack {
             HStack(spacing: 16) {
@@ -122,6 +175,36 @@ struct ReaderView: View {
                     .lineLimit(1)
 
                 Spacer()
+
+                if let annotations {
+                    Menu {
+                        Button(isCurrentPageBookmarked ? "Удалить закладку" : "Поставить закладку") {
+                            if let page = model.currentSourcePage {
+                                annotations.toggleBookmark(sourcePage: page)
+                            }
+                        }
+                        Button("Все закладки") {
+                            isBookmarksPresented = true
+                        }
+                    } label: {
+                        Image(systemName: isCurrentPageBookmarked ? "bookmark.fill" : "bookmark")
+                    }
+                    .accessibilityIdentifier("reader.bookmark")
+
+                    Button {
+                        isNotesPresented = true
+                    } label: {
+                        Image(systemName: "note.text")
+                    }
+                    .accessibilityIdentifier("reader.notes")
+
+                    Button {
+                        isAnnotating.toggle()
+                    } label: {
+                        Image(systemName: isAnnotating ? "pencil.tip.crop.circle.fill" : "pencil.tip.crop.circle")
+                    }
+                    .accessibilityIdentifier("reader.pen")
+                }
 
                 Button {
                     isSettingsPresented = true

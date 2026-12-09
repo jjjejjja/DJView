@@ -1,6 +1,7 @@
 import CoreGraphics
 import Foundation
 import Observation
+import SwiftData
 import SwiftUI
 import DjVuKit
 
@@ -50,8 +51,8 @@ final class ReaderModel {
 
             document = opened
             pageInfos = infos
-            mode = .automatic
-            rebuildAll(anchor: 0)
+            mode = PageLayoutMode(rawValue: book.layoutModeRaw) ?? .automatic
+            rebuildAll(anchor: book.lastLogicalPage)
             state = .ready
         } catch {
             state = .failed(error.localizedDescription)
@@ -80,6 +81,44 @@ final class ReaderModel {
     func previous() {
         guard spreadIndex > 0 else { return }
         spreadIndex -= 1
+    }
+
+    var currentLogicalPage: Int {
+        currentAnchor
+    }
+
+    var currentSourcePage: Int? {
+        guard spreads.indices.contains(spreadIndex) else { return nil }
+        return spreads[spreadIndex].first?.sourcePage
+    }
+
+    var currentNoteAnchor: (x: Double, y: Double) {
+        guard spreads.indices.contains(spreadIndex), let page = spreads[spreadIndex].first else {
+            return (0.5, 0.15)
+        }
+        return (
+            Double(page.crop.minX + page.crop.width / 2),
+            Double(page.crop.minY + page.crop.height * 0.15)
+        )
+    }
+
+    func jump(toSourcePage sourcePage: Int) {
+        guard let logical = logicalPages.first(where: { $0.sourcePage == sourcePage }) else {
+            return
+        }
+        spreadIndex = Self.spreadIndex(
+            forLogical: logical.logicalIndex,
+            spreads: spreads,
+            twoPage: isTwoPage
+        )
+    }
+
+    func persist(in context: ModelContext) {
+        guard case .ready = state else { return }
+        book.lastLogicalPage = currentAnchor
+        book.lastOpenedAt = .now
+        book.layoutModeRaw = mode.rawValue
+        try? context.save()
     }
 
     var pageLabel: String {
