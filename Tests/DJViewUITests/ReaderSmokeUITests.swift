@@ -7,7 +7,7 @@ final class ReaderSmokeUITests: XCTestCase {
 
     func testReaderSpreadAndPaging() throws {
         let app = XCUIApplication()
-        app.launchArguments += ["-ui-testing", "-ui-testing-seed"]
+        app.launchArguments += ["-ui-testing", "-ui-testing-seed", "-ui-testing-reset"]
         app.launch()
 
         let cell = app.descendants(matching: .any)

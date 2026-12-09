@@ -50,6 +50,7 @@ struct BookmarksSheet: View {
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Готово") { dismiss() }
+                        .accessibilityIdentifier("bookmarks.done")
                 }
             }
         }

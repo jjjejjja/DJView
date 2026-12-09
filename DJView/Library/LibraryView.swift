@@ -142,9 +142,21 @@ struct LibraryView: View {
 
     @MainActor
     private func seedForUITestsIfNeeded() async {
-        guard ProcessInfo.processInfo.arguments.contains("-ui-testing-seed") else { return }
+        let arguments = ProcessInfo.processInfo.arguments
+        guard arguments.contains("-ui-testing-seed") else { return }
 
         do {
+            if arguments.contains("-ui-testing-reset") {
+                let existingBooks = try context.fetch(FetchDescriptor<Book>())
+                for book in existingBooks {
+                    if let fileURL = try? BookImporter.fileURL(for: book.relativePath) {
+                        try? FileManager.default.removeItem(at: fileURL.deletingLastPathComponent())
+                    }
+                    context.delete(book)
+                }
+                try context.save()
+            }
+
             let existing = try context.fetch(FetchDescriptor<Book>())
             guard existing.isEmpty else { return }
 

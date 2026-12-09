@@ -55,9 +55,11 @@ struct NotesSheet: View {
                     } label: {
                         Image(systemName: "plus")
                     }
+                    .accessibilityIdentifier("notes.add")
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Готово") { dismiss() }
+                        .accessibilityIdentifier("notes.done")
                 }
             }
             .sheet(isPresented: $isEditorPresented) {
@@ -102,6 +104,7 @@ private struct NoteEditor: View {
                     ToolbarItem(placement: .confirmationAction) {
                         Button("Сохранить", action: onSave)
                             .disabled(text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                            .accessibilityIdentifier("notes.save")
                     }
                 }
         }

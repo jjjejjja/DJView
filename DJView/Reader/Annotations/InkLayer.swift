@@ -22,7 +22,7 @@ struct InkLayer: View {
             return PKDrawing()
         }
         return stored.transformed(
-            by: InkCoordinates.canvasTransform(
+            using: InkCoordinates.canvasTransform(
                 canvas: canvasSize,
                 page: fullPageSize,
                 crop: page.crop
@@ -40,7 +40,7 @@ struct InkLayer: View {
     var body: some View {
         PencilCanvas(drawing: initialDrawing, tool: tool) { canvasDrawing in
             let fullPageDrawing = canvasDrawing.transformed(
-                by: InkCoordinates.pageTransform(
+                using: InkCoordinates.pageTransform(
                     canvas: canvasSize,
                     page: fullPageSize,
                     crop: page.crop

@@ -56,6 +56,7 @@ struct PenPalette: View {
 
             Button("Готово", action: onClose)
                 .font(.subheadline.weight(.semibold))
+                .accessibilityIdentifier("pen.done")
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 10)
