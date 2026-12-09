@@ -79,7 +79,7 @@ final class ReaderLayoutTests: XCTestCase {
         let pages = (0..<5).map { logical($0, source: $0) }
         let spreads = ReaderLayout.spreads(from: pages, twoPage: true, groupBySource: false)
 
-        XCTAssertEqual(spreads.map { $0.map(\.logicalIndex) }, [[0], [1, 2], [3, 4]])
+        XCTAssertEqual(spreads.map { $0.map(\.logicalIndex) }, [[0, 1], [2, 3], [4]])
     }
 
     func testSinglePageModeShowsEachLogicalPageAlone() {

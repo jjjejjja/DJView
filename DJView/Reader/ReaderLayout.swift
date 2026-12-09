@@ -88,8 +88,8 @@ enum ReaderLayout {
 
     /// Собирает логические страницы в экранные развороты.
     ///
-    /// - `groupBySource == false`: обычный режим, первая страница отдельно,
-    ///   дальше пары подряд.
+    /// - `groupBySource == false`: обычный режим, страницы идут парами
+    ///   с самого начала: (1–2), (3–4) и так далее.
     /// - `groupBySource == true`: скан-разворот, обе половины одной исходной
     ///   страницы всегда показываются вместе, а портретные страницы — отдельно.
     static func spreads(
@@ -115,8 +115,8 @@ enum ReaderLayout {
             return result
         }
 
-        var result: [[LogicalPage]] = [[pages[0]]]
-        var index = 1
+        var result: [[LogicalPage]] = []
+        var index = 0
         while index < pages.count {
             var group = [pages[index]]
             if index + 1 < pages.count {
