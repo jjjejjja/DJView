@@ -21,19 +21,35 @@ struct ReaderView: View {
         ZStack {
             Color.black.ignoresSafeArea()
             content
+        }
+        .safeAreaInset(edge: .top, spacing: 0) {
             if model.isChromeVisible {
-                chrome
+                topBar
             }
+        }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            if model.isChromeVisible, isReady {
+                bottomBar
+            }
+        }
+        .overlay(alignment: .bottom) {
             if isAnnotating {
-                VStack {
-                    Spacer()
-                    PenPalette(
-                        selected: $penColor,
-                        isEraser: $isEraser,
-                        onClose: { isAnnotating = false }
-                    )
-                    .padding(.bottom, 78)
-                }
+                PenPalette(
+                    selected: $penColor,
+                    isEraser: $isEraser,
+                    onPrevious: {
+                        withAnimation(.easeInOut(duration: 0.2)) {
+                            model.previous()
+                        }
+                    },
+                    onNext: {
+                        withAnimation(.easeInOut(duration: 0.2)) {
+                            model.next()
+                        }
+                    },
+                    onClose: { isAnnotating = false }
+                )
+                .padding(.bottom, 10)
             }
         }
         .statusBarHidden(!model.isChromeVisible)
@@ -82,6 +98,11 @@ struct ReaderView: View {
             .allowsHitTesting(false)
             .accessibilityHidden(true)
         }
+    }
+
+    private var isReady: Bool {
+        if case .ready = model.state { return true }
+        return false
     }
 
     private func toggleCurrentBookmark() {
@@ -133,40 +154,37 @@ struct ReaderView: View {
         }
     }
 
+    @ViewBuilder
     private func reader(proxy: GeometryProxy) -> some View {
-        TabView(selection: Binding(
-            get: { model.spreadIndex },
-            set: { model.spreadIndex = $0 }
-        )) {
-            ForEach(Array(model.spreads.enumerated()), id: \.offset) { index, spread in
-                SpreadView(
-                    spread: spread,
-                    model: model,
-                    annotations: annotations,
-                    isAnnotating: isAnnotating,
-                    penColor: penColor,
-                    isEraser: isEraser
-                )
-                .tag(index)
-            }
-        }
-        .tabViewStyle(.page(indexDisplayMode: .never))
-        .simultaneousGesture(
-            SpatialTapGesture()
-                .onEnded { value in
-                    guard !isAnnotating else { return }
-                    let relativeX = value.location.x / max(1, proxy.size.width)
-                    if relativeX < 0.3 {
+        if model.spreads.indices.contains(model.spreadIndex) {
+            SpreadView(
+                spread: model.spreads[model.spreadIndex],
+                model: model,
+                annotations: annotations,
+                isAnnotating: isAnnotating,
+                penColor: penColor,
+                isEraser: isEraser,
+                onPrevious: {
+                    withAnimation(.easeInOut(duration: 0.2)) {
                         model.previous()
-                    } else if relativeX > 0.7 {
+                    }
+                },
+                onNext: {
+                    withAnimation(.easeInOut(duration: 0.2)) {
                         model.next()
-                    } else {
-                        withAnimation(.easeInOut(duration: 0.2)) {
-                            model.isChromeVisible.toggle()
-                        }
+                    }
+                },
+                onToggleChrome: {
+                    withAnimation(.easeInOut(duration: 0.2)) {
+                        model.isChromeVisible.toggle()
                     }
                 }
-        )
+            )
+            .id(model.spreadIndex)
+        } else {
+            ProgressView()
+                .tint(.white)
+        }
     }
 
     private func pixelSize(for size: CGSize) -> CGSize {
@@ -179,77 +197,78 @@ struct ReaderView: View {
         return annotations.bookmark(for: page) != nil
     }
 
-    private var chrome: some View {
-        VStack {
-            HStack(spacing: 16) {
-                Button {
-                    dismiss()
-                } label: {
-                    Image(systemName: "chevron.left")
-                        .font(.body.weight(.semibold))
-                }
-                .accessibilityIdentifier("reader.back")
-
-                Text(model.book.title)
-                    .font(.subheadline.weight(.semibold))
-                    .lineLimit(1)
-
-                Spacer()
-
-                if let annotations {
-                    Button {
-                        toggleCurrentBookmark()
-                    } label: {
-                        Image(systemName: isCurrentPageBookmarked ? "bookmark.fill" : "bookmark")
-                    }
-                    .accessibilityIdentifier("reader.bookmark")
-
-                    Button {
-                        isBookmarksPresented = true
-                    } label: {
-                        Image(systemName: "list.bullet")
-                    }
-                    .accessibilityIdentifier("reader.bookmarks")
-
-                    Button {
-                        isNotesPresented = true
-                    } label: {
-                        Image(systemName: "note.text")
-                    }
-                    .accessibilityIdentifier("reader.notes")
-
-                    Button {
-                        isAnnotating.toggle()
-                    } label: {
-                        Image(systemName: isAnnotating ? "pencil.tip.crop.circle.fill" : "pencil.tip.crop.circle")
-                    }
-                    .accessibilityIdentifier("reader.pen")
-                }
-
-                Button {
-                    isSettingsPresented = true
-                } label: {
-                    Image(systemName: "textformat.size")
-                }
-                .accessibilityIdentifier("reader.settings")
+    private var topBar: some View {
+        HStack(spacing: 16) {
+            Button {
+                dismiss()
+            } label: {
+                Image(systemName: "chevron.left")
+                    .font(.body.weight(.semibold))
             }
-            .foregroundStyle(.primary)
-            .padding(.horizontal, 20)
-            .padding(.vertical, 12)
-            .background(.ultraThinMaterial)
+            .accessibilityIdentifier("reader.back")
+
+            Text(model.book.title)
+                .font(.subheadline.weight(.semibold))
+                .lineLimit(1)
 
             Spacer()
 
-            if case .ready = model.state {
-                Text(model.pageLabel)
-                    .font(.footnote.monospacedDigit())
-                    .foregroundStyle(.primary)
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 7)
-                    .background(.ultraThinMaterial, in: Capsule())
-                    .padding(.bottom, 18)
-                    .accessibilityIdentifier("reader.pageLabel")
+            if let annotations {
+                Button {
+                    toggleCurrentBookmark()
+                } label: {
+                    Image(systemName: isCurrentPageBookmarked ? "bookmark.fill" : "bookmark")
+                }
+                .accessibilityIdentifier("reader.bookmark")
+
+                Button {
+                    isBookmarksPresented = true
+                } label: {
+                    Image(systemName: "list.bullet")
+                }
+                .accessibilityIdentifier("reader.bookmarks")
+
+                Button {
+                    isNotesPresented = true
+                } label: {
+                    Image(systemName: "note.text")
+                }
+                .accessibilityIdentifier("reader.notes")
+
+                Button {
+                    isAnnotating.toggle()
+                } label: {
+                    Image(systemName: isAnnotating ? "pencil.tip.crop.circle.fill" : "pencil.tip.crop.circle")
+                }
+                .accessibilityIdentifier("reader.pen")
             }
+
+            Button {
+                isSettingsPresented = true
+            } label: {
+                Image(systemName: "textformat.size")
+            }
+            .accessibilityIdentifier("reader.settings")
         }
+        .foregroundStyle(.primary)
+        .padding(.horizontal, 20)
+        .padding(.vertical, 10)
+        .background(.ultraThinMaterial)
+    }
+
+    private var bottomBar: some View {
+        HStack {
+            Spacer()
+            Text(model.pageLabel)
+                .font(.footnote.monospacedDigit())
+                .foregroundStyle(.primary)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 7)
+                .background(.ultraThinMaterial, in: Capsule())
+                .accessibilityIdentifier("reader.pageLabel")
+            Spacer()
+        }
+        .padding(.vertical, 8)
+        .background(Color.black)
     }
 }

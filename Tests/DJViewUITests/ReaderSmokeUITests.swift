@@ -28,6 +28,13 @@ final class ReaderSmokeUITests: XCTestCase {
         Thread.sleep(forTimeInterval: 3)
         attachScreenshot(named: "11-reader-landscape")
 
+        app.pinch(withScale: 2.0, velocity: 1.0)
+        let resetZoom = app.buttons["reader.resetZoom"]
+        XCTAssertTrue(resetZoom.waitForExistence(timeout: 10), "Пинч-зум не включился")
+        attachScreenshot(named: "14-reader-zoom")
+        resetZoom.tap()
+        Thread.sleep(forTimeInterval: 1)
+
         app.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
         let pageChanged = XCTNSPredicateExpectation(
             predicate: NSPredicate(format: "label != %@", initialLabel),

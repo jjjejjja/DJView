@@ -23,10 +23,19 @@ enum PenColor: String, CaseIterable, Identifiable {
 struct PenPalette: View {
     @Binding var selected: PenColor
     @Binding var isEraser: Bool
+    let onPrevious: (() -> Void)?
+    let onNext: (() -> Void)?
     let onClose: () -> Void
 
     var body: some View {
-        HStack(spacing: 14) {
+        HStack(spacing: 12) {
+            if let onPrevious {
+                Button(action: onPrevious) {
+                    Image(systemName: "chevron.left")
+                }
+                .accessibilityIdentifier("pen.previous")
+            }
+
             ForEach(PenColor.allCases) { penColor in
                 Button {
                     selected = penColor
@@ -54,11 +63,18 @@ struct PenPalette: View {
             }
             .accessibilityLabel("Ластик")
 
+            if let onNext {
+                Button(action: onNext) {
+                    Image(systemName: "chevron.right")
+                }
+                .accessibilityIdentifier("pen.next")
+            }
+
             Button("Готово", action: onClose)
                 .font(.subheadline.weight(.semibold))
                 .accessibilityIdentifier("pen.done")
         }
-        .padding(.horizontal, 16)
+        .padding(.horizontal, 14)
         .padding(.vertical, 10)
         .background(.ultraThinMaterial, in: Capsule())
     }

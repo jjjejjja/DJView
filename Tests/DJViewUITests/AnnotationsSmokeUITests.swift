@@ -43,6 +43,13 @@ final class AnnotationsSmokeUITests: XCTestCase {
         app.buttons["reader.pen"].tap()
         XCTAssertTrue(app.buttons["pen.done"].waitForExistence(timeout: 10), "Не открылась палитра ручки")
         attachScreenshot(named: "22-pen-palette")
+
+        let strokeStart = app.coordinate(withNormalizedOffset: CGVector(dx: 0.35, dy: 0.4))
+        let strokeEnd = app.coordinate(withNormalizedOffset: CGVector(dx: 0.65, dy: 0.6))
+        strokeStart.press(forDuration: 0.1, thenDragTo: strokeEnd)
+        Thread.sleep(forTimeInterval: 1)
+        attachScreenshot(named: "23-pen-drawing")
+
         app.buttons["pen.done"].tap()
     }
 
