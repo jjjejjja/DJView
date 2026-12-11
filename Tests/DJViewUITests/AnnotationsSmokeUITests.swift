@@ -72,8 +72,7 @@ final class AnnotationsSmokeUITests: XCTestCase {
             "-ui-testing",
             "-ui-testing-seed",
             "-ui-testing-reset",
-            "-AppleInterfaceStyle",
-            "Dark"
+            "-ui-testing-dark"
         ]
         app.launch()
 
