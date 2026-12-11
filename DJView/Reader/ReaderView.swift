@@ -12,6 +12,7 @@ struct ReaderView: View {
     @State private var isAnnotating = false
     @State private var penColor: PenColor = .red
     @State private var isEraser = false
+    @State private var inkHistory = InkHistory()
 
     init(book: Book) {
         _model = State(initialValue: ReaderModel(book: book))
@@ -37,6 +38,7 @@ struct ReaderView: View {
                 PenPalette(
                     selected: $penColor,
                     isEraser: $isEraser,
+                    history: inkHistory,
                     onPrevious: {
                         withAnimation(.easeInOut(duration: 0.2)) {
                             model.previous()
@@ -63,6 +65,10 @@ struct ReaderView: View {
         }
         .onChange(of: model.mode) { _, _ in
             model.persist(in: context)
+            inkHistory.reset()
+        }
+        .onChange(of: isAnnotating) { _, _ in
+            inkHistory.reset()
         }
         .onDisappear {
             model.persist(in: context)
@@ -149,6 +155,7 @@ struct ReaderView: View {
                         let target = pixelSize(for: proxy.size)
                         model.prefetchNeighbors(displayPixelSize: target)
                         model.persist(in: context)
+                        inkHistory.reset()
                     }
             }
         }
@@ -161,6 +168,7 @@ struct ReaderView: View {
                 spread: model.spreads[model.spreadIndex],
                 model: model,
                 annotations: annotations,
+                history: inkHistory,
                 isAnnotating: isAnnotating,
                 penColor: penColor,
                 isEraser: isEraser,

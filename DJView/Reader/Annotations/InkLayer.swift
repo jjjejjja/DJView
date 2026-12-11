@@ -5,6 +5,7 @@ struct InkLayer: View {
     let page: LogicalPage
     let model: ReaderModel
     let annotations: AnnotationStore
+    let history: InkHistory
     let canvasSize: CGSize
     let color: Color
     let isEraser: Bool
@@ -38,16 +39,24 @@ struct InkLayer: View {
     }
 
     var body: some View {
-        PencilCanvas(drawing: initialDrawing, tool: tool) { canvasDrawing in
-            let fullPageDrawing = canvasDrawing.transformed(
-                using: InkCoordinates.pageTransform(
-                    canvas: canvasSize,
-                    page: fullPageSize,
-                    crop: page.crop
-                )
-            )
-            annotations.saveInk(fullPageDrawing, sourcePage: page.sourcePage)
+        PencilCanvas(
+            drawing: initialDrawing,
+            tool: tool,
+            history: history
+        ) { canvasDrawing in
+            save(canvasDrawing)
         }
         .id("\(page.logicalIndex)-\(Int(canvasSize.width))-\(Int(canvasSize.height))")
+    }
+
+    private func save(_ canvasDrawing: PKDrawing) {
+        let fullPageDrawing = canvasDrawing.transformed(
+            using: InkCoordinates.pageTransform(
+                canvas: canvasSize,
+                page: fullPageSize,
+                crop: page.crop
+            )
+        )
+        annotations.saveInk(fullPageDrawing, sourcePage: page.sourcePage)
     }
 }

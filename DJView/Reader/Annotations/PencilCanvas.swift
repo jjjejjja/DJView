@@ -5,6 +5,7 @@ import UIKit
 struct PencilCanvas: UIViewRepresentable {
     let drawing: PKDrawing
     let tool: PKTool
+    let history: InkHistory
     let onChange: (PKDrawing) -> Void
 
     func makeCoordinator() -> Coordinator {
@@ -19,20 +20,25 @@ struct PencilCanvas: UIViewRepresentable {
         view.drawing = drawing
         view.delegate = context.coordinator
 
+        context.coordinator.history = history
         context.coordinator.canvasView = view
+        history.attach(view)
         context.coordinator.applyDrawingPolicy()
         return view
     }
 
     func updateUIView(_ view: PKCanvasView, context: Context) {
         context.coordinator.onChange = onChange
+        context.coordinator.history = history
         context.coordinator.canvasView = view
+        history.attach(view)
         context.coordinator.applyDrawingPolicy()
         view.tool = tool
     }
 
     final class Coordinator: NSObject, PKCanvasViewDelegate {
         weak var canvasView: PKCanvasView?
+        var history: InkHistory?
         var onChange: (PKDrawing) -> Void
         private var observer: NSObjectProtocol?
 
@@ -68,6 +74,7 @@ struct PencilCanvas: UIViewRepresentable {
         }
 
         func canvasViewDrawingDidChange(_ canvasView: PKCanvasView) {
+            history?.activate(canvasView, save: onChange)
             onChange(canvasView.drawing)
         }
     }

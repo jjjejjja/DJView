@@ -50,7 +50,40 @@ final class AnnotationsSmokeUITests: XCTestCase {
         Thread.sleep(forTimeInterval: 1)
         attachScreenshot(named: "23-pen-drawing")
 
+        let undo = app.buttons["pen.undo"]
+        XCTAssertTrue(undo.waitForExistence(timeout: 10), "Нет кнопки отмены")
+        XCTAssertTrue(undo.isEnabled, "Отмена недоступна после штриха")
+        undo.tap()
+        Thread.sleep(forTimeInterval: 1)
+        attachScreenshot(named: "24-pen-undo")
+
+        let redo = app.buttons["pen.redo"]
+        XCTAssertTrue(redo.isEnabled, "Возврат недоступен после отмены")
+        redo.tap()
+        Thread.sleep(forTimeInterval: 1)
+        attachScreenshot(named: "25-pen-redo")
+
         app.buttons["pen.done"].tap()
+    }
+
+    func testPenPaletteInDarkMode() throws {
+        let app = XCUIApplication()
+        app.launchArguments += [
+            "-ui-testing",
+            "-ui-testing-seed",
+            "-ui-testing-reset",
+            "-AppleInterfaceStyle",
+            "Dark"
+        ]
+        app.launch()
+
+        openReader(in: app)
+        app.buttons["reader.pen"].tap()
+        XCTAssertTrue(
+            app.buttons["pen.done"].waitForExistence(timeout: 10),
+            "Не открылась палитра ручки в тёмной теме"
+        )
+        attachScreenshot(named: "26-pen-dark")
     }
 
     private func openReader(in app: XCUIApplication) {

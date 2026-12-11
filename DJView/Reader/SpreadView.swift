@@ -5,6 +5,7 @@ struct SpreadView: View {
     let spread: [LogicalPage]
     let model: ReaderModel
     let annotations: AnnotationStore?
+    let history: InkHistory
     let isAnnotating: Bool
     let penColor: PenColor
     let isEraser: Bool
@@ -34,6 +35,7 @@ struct SpreadView: View {
                             page: page,
                             model: model,
                             annotations: annotations,
+                            history: history,
                             isAnnotating: isAnnotating,
                             penColor: penColor,
                             isEraser: isEraser,
@@ -190,6 +192,7 @@ struct PageImageView: View {
     let page: LogicalPage
     let model: ReaderModel
     let annotations: AnnotationStore?
+    let history: InkHistory
     let isAnnotating: Bool
     let penColor: PenColor
     let isEraser: Bool
@@ -238,6 +241,7 @@ struct PageImageView: View {
                         page: page,
                         model: model,
                         annotations: annotations,
+                        history: history,
                         canvasSize: fitted,
                         color: penColor.color,
                         isEraser: isEraser
