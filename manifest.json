@@ -1,0 +1,170 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D99E39F4-D017-49EB-A76C-FD88E280B8ED",
+        "deviceName" : "iPad (10th generation)",
+        "exportedFileName" : "B18E7C81-BF2E-4205-A64F-3879E354E36E.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "25-pen-redo_0_D933E8E5-D8AE-45F4-82E7-327C28376F60.png",
+        "timestamp" : 1797024860.493
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D99E39F4-D017-49EB-A76C-FD88E280B8ED",
+        "deviceName" : "iPad (10th generation)",
+        "exportedFileName" : "36942679-33D4-40C5-BEC6-0038BF649AD6.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "24-pen-undo_0_1D1E05BD-24AB-48FE-8E35-7D5B3DAFC5CC.png",
+        "timestamp" : 1797024857.434
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D99E39F4-D017-49EB-A76C-FD88E280B8ED",
+        "deviceName" : "iPad (10th generation)",
+        "exportedFileName" : "DDE329BE-626E-4592-9832-CA0DEEB02D49.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "23-pen-drawing_0_CC5DC3EF-8BDE-468E-9206-0DB4EE6CD024.png",
+        "timestamp" : 1797024850.551
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D99E39F4-D017-49EB-A76C-FD88E280B8ED",
+        "deviceName" : "iPad (10th generation)",
+        "exportedFileName" : "708CC381-3140-453C-AE98-753A710E41AA.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "22-pen-palette_0_9F608188-AA9B-497A-9104-27EB22176881.png",
+        "timestamp" : 1797024843.962
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D99E39F4-D017-49EB-A76C-FD88E280B8ED",
+        "deviceName" : "iPad (10th generation)",
+        "exportedFileName" : "0B5AAD00-C1CA-43E4-B726-A933BCDB910C.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "21-notes-list_0_B1090431-24EF-492D-AEE6-6E0627CB7976.png",
+        "timestamp" : 1797024830.557
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D99E39F4-D017-49EB-A76C-FD88E280B8ED",
+        "deviceName" : "iPad (10th generation)",
+        "exportedFileName" : "BA57ECB7-EEEA-4C7F-9DF3-8FEDAE9E09DE.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "20-bookmarks-list_0_1EB81AF4-82AE-4BE1-AB3E-13D0A823FD43.png",
+        "timestamp" : 1797024747.272
+      }
+    ],
+    "testIdentifier" : "AnnotationsSmokeUITests/testBookmarkNoteAndPenPalette()",
+    "testIdentifierURL" : "test://com.apple.xcode/DJView/DJViewUITests/AnnotationsSmokeUITests/testBookmarkNoteAndPenPalette"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D99E39F4-D017-49EB-A76C-FD88E280B8ED",
+        "deviceName" : "iPad (10th generation)",
+        "exportedFileName" : "44A7E1EA-49C6-4E8B-B5DB-5406E06131F3.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "26-pen-dark_0_FB3A43AF-D26D-4FD1-8F48-64FB083C6584.png",
+        "timestamp" : 1797024918.336
+      }
+    ],
+    "testIdentifier" : "AnnotationsSmokeUITests/testPenPaletteInDarkMode()",
+    "testIdentifierURL" : "test://com.apple.xcode/DJView/DJViewUITests/AnnotationsSmokeUITests/testPenPaletteInDarkMode"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D99E39F4-D017-49EB-A76C-FD88E280B8ED",
+        "deviceName" : "iPad (10th generation)",
+        "exportedFileName" : "C1B80431-2E82-44DE-B257-4D4EDD42D42B.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "03-library-portrait-again_0_1C635BDF-13EA-4D2E-99DA-1B986869A22B.png",
+        "timestamp" : 1797024982.663
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D99E39F4-D017-49EB-A76C-FD88E280B8ED",
+        "deviceName" : "iPad (10th generation)",
+        "exportedFileName" : "A7A7B01F-D588-4E0A-828E-AD80E6929C6A.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "02-library-landscape_0_755BD68D-5BCB-454C-BC26-52A0CB13969D.png",
+        "timestamp" : 1797024976.812
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D99E39F4-D017-49EB-A76C-FD88E280B8ED",
+        "deviceName" : "iPad (10th generation)",
+        "exportedFileName" : "DEB7E27D-39BE-44DA-BBFB-4A1111A91293.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "01-library-portrait_0_9674582C-B925-401D-8264-F43D35C1C1A8.png",
+        "timestamp" : 1797024962.151
+      }
+    ],
+    "testIdentifier" : "LibrarySmokeUITests/testLibraryLayoutScreenshots()",
+    "testIdentifierURL" : "test://com.apple.xcode/DJView/DJViewUITests/LibrarySmokeUITests/testLibraryLayoutScreenshots"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D99E39F4-D017-49EB-A76C-FD88E280B8ED",
+        "deviceName" : "iPad (10th generation)",
+        "exportedFileName" : "79BDAE5D-F78D-4C72-951A-5EC38773EAAC.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "13-reader-previous-spread_0_AF3C5C1C-46A7-4180-B7FD-C9481A42D645.png",
+        "timestamp" : 1797025043.614
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D99E39F4-D017-49EB-A76C-FD88E280B8ED",
+        "deviceName" : "iPad (10th generation)",
+        "exportedFileName" : "A04846C0-7969-478E-BB99-E45F5B6B6A04.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "12-reader-next-spread_0_2C4C8E2E-CAAE-4533-B5BB-3133991AF459.png",
+        "timestamp" : 1797025038.022
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D99E39F4-D017-49EB-A76C-FD88E280B8ED",
+        "deviceName" : "iPad (10th generation)",
+        "exportedFileName" : "CEF73B69-672C-4DBB-A827-8BEEBCECD22D.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "14-reader-zoom_0_0717A4A7-C885-447C-AD7D-1EBD4305993D.png",
+        "timestamp" : 1797025027.766
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D99E39F4-D017-49EB-A76C-FD88E280B8ED",
+        "deviceName" : "iPad (10th generation)",
+        "exportedFileName" : "03BC618A-A45B-4552-9FF7-357518C764B7.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "11-reader-landscape_0_2D692258-EA5B-42F3-8FD0-18E1B700CAC6.png",
+        "timestamp" : 1797025022.926
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D99E39F4-D017-49EB-A76C-FD88E280B8ED",
+        "deviceName" : "iPad (10th generation)",
+        "exportedFileName" : "F5506969-F7F0-4CAE-9270-EFAB77E819B5.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "10-reader-cover_0_A63ACB97-FBC7-49E8-BAD3-468BB58D5415.png",
+        "timestamp" : 1797025017.387
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "D99E39F4-D017-49EB-A76C-FD88E280B8ED",
+        "deviceName" : "iPad (10th generation)",
+        "exportedFileName" : "44DD2A8E-3A4C-4AD9-B44C-C33D1AB3BC27.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "09-library-with-cover_0_B22A2D14-DB15-4A68-B2A6-7BB33B91813D.png",
+        "timestamp" : 1797025008.79
+      }
+    ],
+    "testIdentifier" : "ReaderSmokeUITests/testReaderSpreadAndPaging()",
+    "testIdentifierURL" : "test://com.apple.xcode/DJView/DJViewUITests/ReaderSmokeUITests/testReaderSpreadAndPaging"
+  }
+]
