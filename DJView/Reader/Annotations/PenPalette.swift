@@ -21,18 +21,12 @@ enum PenColor: String, CaseIterable, Identifiable {
 }
 
 struct PenPalette: View {
-    @Environment(\.colorScheme) private var colorScheme
-
     @Binding var selected: PenColor
     @Binding var isEraser: Bool
     let history: InkHistory
     let onPrevious: (() -> Void)?
     let onNext: (() -> Void)?
     let onClose: () -> Void
-
-    private var paletteBackground: Color {
-        colorScheme == .dark ? Color(white: 0.24) : Color(.systemBackground)
-    }
 
     var body: some View {
         HStack(spacing: 10) {
@@ -49,22 +43,23 @@ struct PenPalette: View {
                     selected = penColor
                     isEraser = false
                 } label: {
-                    Circle()
-                        .fill(penColor.color)
-                        .frame(width: 24, height: 24)
-                        .overlay {
-                            Circle()
-                                .strokeBorder(
-                                    .primary,
-                                    lineWidth: selected == penColor && !isEraser ? 2 : 0
-                                )
-                        }
+                    ZStack {
+                        Circle()
+                            .strokeBorder(.black, lineWidth: 2)
+                            .frame(width: 30, height: 30)
+                            .opacity(selected == penColor && !isEraser ? 1 : 0)
+
+                        Circle()
+                            .fill(penColor.color)
+                            .frame(width: 24, height: 24)
+                    }
+                    .frame(width: 30, height: 30)
                 }
                 .accessibilityLabel("Цвет: \(penColor.rawValue)")
             }
 
             Rectangle()
-                .fill(.primary.opacity(0.16))
+                .fill(.black.opacity(0.16))
                 .frame(width: 1, height: 22)
                 .padding(.horizontal, 2)
 
@@ -74,6 +69,7 @@ struct PenPalette: View {
                 Image(systemName: "arrow.uturn.backward")
             }
             .disabled(!history.canUndo)
+            .opacity(history.canUndo ? 1 : 0.35)
             .accessibilityIdentifier("pen.undo")
             .accessibilityLabel("Отменить")
 
@@ -83,6 +79,7 @@ struct PenPalette: View {
                 Image(systemName: "arrow.uturn.forward")
             }
             .disabled(!history.canRedo)
+            .opacity(history.canRedo ? 1 : 0.35)
             .accessibilityIdentifier("pen.redo")
             .accessibilityLabel("Вернуть отменённое")
 
@@ -90,10 +87,10 @@ struct PenPalette: View {
                 isEraser.toggle()
             } label: {
                 Image(systemName: isEraser ? "eraser.fill" : "eraser")
-                    .foregroundStyle(isEraser ? .primary : .secondary)
-                    .frame(width: 26, height: 26)
+                    .foregroundStyle(isEraser ? .black : .black.opacity(0.45))
+                    .frame(width: 28, height: 28)
                     .background(
-                        isEraser ? Color.primary.opacity(0.15) : Color.clear,
+                        isEraser ? Color.black.opacity(0.12) : Color.clear,
                         in: Circle()
                     )
             }
@@ -109,21 +106,21 @@ struct PenPalette: View {
 
             Button("Готово", action: onClose)
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(.primary)
+                .foregroundStyle(.black)
                 .accessibilityIdentifier("pen.done")
         }
         .font(.body.weight(.medium))
-        .foregroundStyle(.primary)
-        .tint(.primary)
+        .foregroundStyle(.black)
+        .tint(.black)
         .padding(.horizontal, 14)
         .padding(.vertical, 10)
         .background {
             Capsule()
-                .fill(paletteBackground)
+                .fill(Color(white: 0.96))
         }
         .overlay {
             Capsule()
-                .strokeBorder(.primary.opacity(0.18), lineWidth: 0.5)
+                .strokeBorder(.black.opacity(0.12), lineWidth: 0.5)
         }
         .shadow(color: .black.opacity(0.28), radius: 14, x: 0, y: 5)
     }
